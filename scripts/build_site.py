@@ -194,6 +194,7 @@ HEADER = """<a class="skip-link" href="#main">Skip to content</a>
 <li><a href="/today">Today</a></li>
 <li><a href="/samples/">Samples</a></li>
 <li><a href="/resources/">Resources</a></li>
+<li class="nav-give-item"><a href="https://ko-fi.com/heartaflame" rel="noopener" class="nav-give">Support us</a></li>
 <li class="nav-cta-item"><a href="/app/" class="nav-cta">Get the app</a></li>
 </ul></nav></div></header>"""
 
@@ -213,7 +214,6 @@ def footer():
     return f"""<footer class="footer"><div class="container">
 <p class="footer-links"><a href="/today">Today</a> <a href="/samples/">Samples</a> <a href="/resources/">Resources</a> <a href="/app/">Get the app</a></p>
 <p class="footer-links"><a href="https://ko-fi.com/heartaflame" rel="noopener">Support us on Ko-fi</a> <a href="/support.html">Help</a> <a href="/privacy/">Privacy</a> <a href="/feed.xml">RSS</a></p>
-<p>Scripture quotations are from the ESV® Bible, © 2001 by Crossway. Used by permission.</p>
 <p>&copy; {dt.date.today().year} Heart Aflame</p>
 </div></footer>"""
 
