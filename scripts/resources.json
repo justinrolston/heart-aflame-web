@@ -115,6 +115,17 @@
       "heading": "Learn to pray",
       "books": [
         {
+          "title": "Praying the Bible",
+          "author": "Donald S. Whitney",
+          "note": "A short, practical book on turning Scripture into prayer. A good place to start if your prayers feel repetitive.",
+          "url": "https://wtsbooks.com/products/praying-the-bible-donald-s-whitney-9781433547843",
+          "cover": "9781433547843.webp",
+          "free": {
+            "text": "Hear the author explain it on a free podcast",
+            "url": "https://www.crossway.org/articles/podcast-the-antidote-to-a-boring-prayer-life-don-whitney/"
+          }
+        },
+        {
           "title": "The Valley of Vision",
           "author": "Arthur Bennett, editor",
           "note": "Puritan prayers to read slowly, for days when you can't find your own words.",
