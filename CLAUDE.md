@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Heart Aflame is the public website for a free daily Reformed devotional app: a landing page, hand-picked samples and the last seven days of devotionals in full. The site is a sample; the app holds the full collection. Vanilla HTML, CSS and JavaScript, hosted on GitHub Pages at `heartafla.me`.
+Heart Aflame is the public website for a free daily devotional app: a landing page, hand-picked samples and the last seven days of devotionals in full. The site is a sample; the app holds the full collection. Vanilla HTML, CSS and JavaScript, hosted on GitHub Pages at `heartafla.me`.
 
 ## Architecture
 
@@ -25,6 +25,7 @@ Heart Aflame is the public website for a free daily Reformed devotional app: a l
 - Only devotionals with `readyToPublish: true` and a date of today or earlier (US Eastern) may be published.
 - The ESV may be quoted up to 500 verses without written permission from Crossway. Showing more than a few weeks in full could pass that.
 - Never show or publish writers' names on the site (page text, structured data, feed or commit messages). The app shows them.
+- Do not use "Reformed" or name the confessions in anything visitors see: page text, titles, descriptions, share previews or images. It may stay in structured data and `llms.txt`. Devotional text is left as written.
 - Do not advertise app features without checking they exist in `reformedmicrolearning`.
 - The app links to `/#download`, `/support.html` and `/privacy-policy.html`. Keep them working.
 - `/app/` sends phones to the right store. Use it in print, QR codes and bios.

@@ -40,6 +40,11 @@ class BuildTest(unittest.TestCase):
         self.assertIn("First paragraph.", text)
         self.assertNotIn("Some Writer", text)
 
+    def test_visible_wording_avoids_reformed(self):
+        self.build([raw("2026-06-09")])
+        for f in list(self.root.rglob("*.html")) + [self.root / "feed.xml"]:
+            self.assertNotIn("reformed", f.read_text().lower(), f)
+
     def test_drafts_and_future_never_published(self):
         self.build([raw("2026-06-08"), raw("2026-06-09", readyToPublish=False, title="SECRETDRAFT"),
                     raw("2026-06-11", title="SECRETFUTURE")])

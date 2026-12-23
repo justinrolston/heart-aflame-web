@@ -236,7 +236,7 @@ def page(path, title, desc, body, graph=(), og_type="website", extra_head="", ca
 <meta property="og:image" content="{SITE}/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Heart Aflame: a free three-minute Reformed devotional every day">
+<meta property="og:image:alt" content="Heart Aflame: a free three-minute devotional every day">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F8F6F3">
 <meta name="apple-itunes-app" content="app-id=6749877716">
@@ -353,8 +353,8 @@ def samples_page(samples, week):
                 "Different writers, the same aim of pointing you to Christ in Scripture."),
         sample_cards(samples), APP_CTA,
         f'<section class="week"><h2>Read this week in full</h2>{item_list(week)}</section>'])
-    return page("/samples/", "Sample Reformed Devotionals | Heart Aflame",
-                "Excerpts from Heart Aflame's daily Reformed devotionals on hymns, prayer, anxiety, suffering, doctrine and more, plus this week's in full.",
+    return page("/samples/", "Sample Daily Devotionals | Heart Aflame",
+                "Excerpts from Heart Aflame's daily devotionals on hymns, prayer, anxiety, suffering, doctrine and more, plus this week's in full.",
                 body, [breadcrumbs([("Home", "/"), ("Samples", "/samples/")])])
 
 
@@ -370,7 +370,7 @@ def rss(devos):
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>Heart Aflame Daily Devotional</title><link>{SITE}/</link>
 <atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/>
-<description>A three-minute Reformed devotional every day: Scripture, reflection and prayer.</description>
+<description>A three-minute devotional every day: Scripture, reflection and prayer.</description>
 <language>en-us</language>
 {items}</channel></rss>
 """
