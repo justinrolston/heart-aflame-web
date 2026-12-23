@@ -33,13 +33,6 @@ ANDROID = ("https://play.google.com/store/apps/details?id=com.heartaflame"
 # their opening, so shared links still work and the app holds the full collection.
 FULL_DAYS = 7
 PREVIEW_WORDS = 90
-ESV_NOTICE = (
-    "Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), "
-    "© 2001 by Crossway, a publishing ministry of Good News Publishers. ESV Text Edition: 2025. "
-    "The ESV text may not be quoted in any publication made available to the public by a Creative "
-    "Commons license. The ESV may not be translated in whole or in part into any other language. "
-    "Used by permission. All rights reserved.")
-
 esc = lambda s: html.escape(s or "", quote=True)
 
 
@@ -215,16 +208,15 @@ APP_CTA = f"""<aside class="app-cta">
 </aside>"""
 
 
-def footer(notice=False):
-    n = f'<p class="esv-notice">{esc(ESV_NOTICE)}</p>' if notice else ""
+def footer():
     return f"""<footer class="footer"><div class="container">
 <p class="footer-links"><a href="/today">Today</a> <a href="/samples/">Samples</a> <a href="/app/">Get the app</a></p>
 <p class="footer-links"><a href="https://ko-fi.com/heartaflame" rel="noopener">Support us on Ko-fi</a> <a href="/support.html">Help</a> <a href="/privacy/">Privacy</a> <a href="/feed.xml">RSS</a></p>
-{n}<p>&copy; {dt.date.today().year} Heart Aflame</p>
+<p>&copy; {dt.date.today().year} Heart Aflame</p>
 </div></footer>"""
 
 
-def page(path, title, desc, body, graph=(), og_type="website", notice=False, extra_head="", canonical=None):
+def page(path, title, desc, body, graph=(), og_type="website", extra_head="", canonical=None):
     url = SITE + (canonical or path)
     data = ld({"@context": "https://schema.org", "@graph": list(graph)}) if graph else ""
     return f"""<!DOCTYPE html>
@@ -258,7 +250,7 @@ def page(path, title, desc, body, graph=(), og_type="website", notice=False, ext
 <main id="main" class="main-content"><div class="container">
 {body}
 </div></main>
-{footer(notice)}
+{footer()}
 <script src="/devotional-shared.js" defer></script>
 </body>
 </html>
@@ -347,7 +339,7 @@ def devotional_page(d, prev, nxt):
     head = f'<meta property="article:published_time" content="{d["date"]}">\n'
     return page(d["path"], title, desc, body,
                 [article, breadcrumbs([("Home", "/"), (d["title"], d["path"])])],
-                "article", True, head, d["canonical"])
+                "article", head, d["canonical"])
 
 
 def heading(title, intro):
@@ -362,7 +354,7 @@ def samples_page(samples, week):
         f'<section class="week"><h2>Read this week in full</h2>{item_list(week)}</section>'])
     return page("/samples/", "Sample Reformed Devotionals | Heart Aflame",
                 "Excerpts from Heart Aflame's daily Reformed devotionals on hymns, prayer, anxiety, suffering, doctrine and more, plus this week's in full.",
-                body, [breadcrumbs([("Home", "/"), ("Samples", "/samples/")])], notice=True)
+                body, [breadcrumbs([("Home", "/"), ("Samples", "/samples/")])])
 
 
 # ---------- feeds and lists ----------
