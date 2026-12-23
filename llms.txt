@@ -1,0 +1,8 @@
+# Heart Aflame
+
+> A free daily devotional app for iPhone and Android. Each devotional takes about three minutes and has Scripture (ESV), a reflection and a prayer, in text and audio, written from a Reformed, confessional perspective. The app holds more than 350 devotionals; the website has the last 7 days in full, plus excerpts.
+
+- [Get the app](https://heartafla.me/app/)
+- [Today's devotional](https://heartafla.me/today)
+- [Sample devotionals](https://heartafla.me/samples/)
+- [RSS feed](https://heartafla.me/feed.xml)

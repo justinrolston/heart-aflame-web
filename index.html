@@ -1,656 +1,146 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Heart Aflame - Daily Biblical Devotions Rooted in Truth</title>
-    <meta name="description" content="Heart Aflame provides 3-minute daily devotions grounded in Scripture and historic Christian confessions. Build spiritual habits with theologically rich, bite-sized biblical reflections.">
-    <meta name="keywords" content="daily devotions, biblical devotions, Reformed theology, Christian app, Scripture reading, prayer, spiritual habits, confessional theology, Reformed devotional">
-    <meta name="author" content="Heart Aflame">
-    <meta name="copyright" content="Heart Aflame 2026">
-    <meta name="theme-color" content="#D4A574">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://heartafla.me/">
-    <link rel="icon" type="image/png" href="icon.png">
-    <link rel="apple-touch-icon" href="icon.png">
-    <style>
-        :root {
-            --bg-primary: #F8F6F3;
-            --bg-card: #FFFFFF;
-            --text-primary: #2C1810;
-            --text-secondary: #5D4E37;
-            --text-accent: #8B7355;
-            --text-muted: #9B8B7A;
-            --border-light: #F0E6D2;
-            --border-accent: #D4A574;
-            --quote-bg: #FDFCFA;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Helvetica Neue', sans-serif;
-            line-height: 1.6;
-            color: var(--text-primary);
-            background: var(--bg-primary);
-            min-height: 100vh;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        
-        /* Header */
-        .header {
-            padding: 20px 0;
-            background: var(--bg-card);
-            border-bottom: 1px solid var(--border-light);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-        }
-        
-        .nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            color: inherit;
-        }
-        
-        .logo-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .logo-icon img {
-            width: 100%;
-            height: 100%;
-            border-radius: 10px;
-        }
-        
-        .logo-text {
-            font-size: 24px;
-            font-weight: 700;
-            color: var(--text-primary);
-        }
-        
-        .nav-links {
-            display: flex;
-            gap: 30px;
-            list-style: none;
-        }
-        
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-accent);
-            font-weight: 500;
-            transition: color 0.3s ease;
-        }
-        
-        .nav-links a:hover {
-            color: var(--border-accent);
-        }
-
-        .nav-links {
-            align-items: center;
-        }
-
-        .nav-links a.nav-cta {
-            display: inline-block;
-            background: var(--border-accent);
-            color: white;
-            padding: 8px 16px;
-            border-radius: 8px;
-            font-weight: 600;
-            white-space: nowrap;
-            box-shadow: 0 2px 8px rgba(212, 165, 116, 0.3);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .logo-text {
-            white-space: nowrap;
-        }
-
-        .nav-links {
-            flex-shrink: 0;
-        }
-
-        .nav-links a.nav-cta:hover {
-            color: white;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(160, 133, 107, 0.4);
-        }
-        
-        /* Hero Section */
-        .hero {
-            padding: 80px 0 120px;
-            text-align: center;
-        }
-        
-        .hero h1 {
-            font-size: 48px;
-            font-weight: 700;
-            margin-bottom: 20px;
-            color: var(--text-primary);
-            line-height: 1.2;
-        }
-        
-        .hero .subtitle {
-            font-size: 20px;
-            color: var(--border-accent);
-            margin-bottom: 30px;
-            font-weight: 600;
-        }
-        
-        .hero .description {
-            font-size: 18px;
-            color: var(--text-secondary);
-            max-width: 600px;
-            margin: 0 auto 40px;
-            line-height: 1.7;
-        }
-        
-        .cta-button {
-            display: inline-block;
-            background: var(--border-accent);
-            color: white;
-            padding: 15px 30px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 16px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            box-shadow: 0 2px 8px rgba(212, 165, 116, 0.3);
-        }
-        
-        .cta-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(160, 133, 107, 0.4);
-        }
-        
-        /* Features Section */
-        .features {
-            padding: 80px 0;
-            background: var(--bg-card);
-            border-top: 1px solid var(--border-light);
-            border-bottom: 1px solid var(--border-light);
-        }
-        
-        .section-header {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-        
-        .features h2 {
-            font-size: 36px;
-            color: var(--text-primary);
-            font-weight: 700;
-            margin: 0;
-        }
-        
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 40px;
-        }
-        
-        .feature-card {
-            background: var(--bg-card);
-            padding: 24px;
-            border-radius: 16px;
-            border: 1px solid var(--border-light);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-            text-align: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        
-        .feature-card:hover {
-            transform: translateY(-5px);
-        }
-        
-        .feature-icon {
-            width: 60px;
-            height: 60px;
-            background: var(--border-accent);
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 20px;
-            color: white;
-        }
-        
-        .feature-card h3 {
-            font-size: 20px;
-            margin-bottom: 15px;
-            color: var(--text-primary);
-            font-weight: 600;
-        }
-        
-        .feature-card p {
-            color: var(--text-secondary);
-            line-height: 1.7;
-        }
-        
-        /* Sample Devotion */
-        .sample {
-            padding: 80px 0;
-        }
-        
-        .sample h2 {
-            font-size: 36px;
-            color: var(--text-primary);
-            font-weight: 700;
-            margin: 0;
-        }
-        
-        .devotion-card {
-            max-width: 700px;
-            margin: 0 auto;
-            background: var(--bg-card);
-            padding: 24px;
-            border-radius: 16px;
-            border: 1px solid var(--border-light);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-            border-left: 4px solid var(--border-accent);
-        }
-        
-        .devotion-title {
-            font-size: 24px;
-            font-weight: 700;
-            color: var(--text-primary);
-            margin-bottom: 20px;
-        }
-        
-        .scripture {
-            background: var(--quote-bg);
-            padding: 20px;
-            border-radius: 12px;
-            margin-bottom: 25px;
-            font-style: italic;
-            color: var(--text-secondary);
-            border-left: 4px solid var(--border-accent);
-        }
-        
-        .reflection {
-            color: var(--text-secondary);
-            line-height: 1.7;
-            margin-bottom: 25px;
-        }
-        
-        .confessional {
-            background: var(--quote-bg);
-            padding: 20px;
-            border-radius: 12px;
-            margin-bottom: 25px;
-            font-style: italic;
-            color: var(--text-secondary);
-            border-left: 4px solid var(--border-accent);
-        }
-        
-        .prayer {
-            color: var(--text-accent);
-            font-weight: 500;
-            text-align: center;
-            padding: 20px;
-            background: var(--quote-bg);
-            border-radius: 12px;
-            border-left: 4px solid var(--border-accent);
-        }
-        
-        /* App Preview */
-        .app-preview {
-            text-align: center;
-            max-width: 400px;
-            margin: 0 auto;
-        }
-        
-        .app-screenshot {
-            width: 100%;
-            max-width: 300px;
-            height: auto;
-            border-radius: 24px;
-            box-shadow: 0 20px 40px rgba(44, 24, 16, 0.15);
-            border: 1px solid var(--border-accent);
-        }
-        
-        /* Download Section */
-        .download {
-            padding: 80px 0;
-            background: var(--text-primary);
-            color: white;
-            text-align: center;
-        }
-
-        .download h2 {
-            font-size: 36px;
-            margin-bottom: 20px;
-        }
-
-        .download p {
-            font-size: 18px;
-            margin-bottom: 40px;
-            opacity: 0.9;
-        }
-
-        .store-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        .store-badge {
-            display: inline-block;
-            transition: transform 0.3s ease, opacity 0.3s ease;
-        }
-
-        .store-badge img {
-            height: 60px;
-            width: auto;
-        }
-
-        .store-badge:hover {
-            transform: translateY(-3px);
-        }
-
-        .store-badge.disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            pointer-events: none;
-        }
-        
-        /* Footer */
-        .footer {
-            padding: 40px 0;
-            background: var(--bg-card);
-            text-align: center;
-            color: var(--text-accent);
-            border-top: 1px solid var(--border-light);
-        }
-
-        .footer-support {
-            margin-bottom: 15px;
-            color: var(--text-secondary);
-        }
-
-        .footer-support a {
-            color: var(--text-accent);
-            font-weight: 600;
-        }
-
-        .footer-support a:hover {
-            color: var(--border-accent);
-        }
-
-        .footer-links {
-            margin-top: 10px;
-        }
-
-        .footer-links a {
-            color: var(--text-accent);
-            margin: 0 15px;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 36px;
-            }
-            
-            .hero .subtitle {
-                font-size: 18px;
-            }
-            
-            .nav-links li:not(.nav-cta-item) {
-                display: none;
-            }
-
-            .nav-links a.nav-cta {
-                padding: 8px 12px;
-                font-size: 15px;
-            }
-
-            .logo-text {
-                font-size: 20px;
-            }
-
-            .store-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .store-badge img {
-                height: 50px;
-            }
-
-            .devotion-card {
-                margin: 0 20px;
-                padding: 30px 20px;
-            }
-        }
-
-        @media (max-width: 380px) {
-            .logo {
-                gap: 8px;
-            }
-
-            .logo-icon {
-                width: 34px;
-                height: 34px;
-            }
-
-            .logo-text {
-                font-size: 18px;
-            }
-
-            .nav-cta-icon {
-                display: none;
-            }
-
-            .nav-links a.nav-cta {
-                padding: 7px 10px;
-                font-size: 14px;
-            }
-        }
-    </style>
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "MobileApplication",
-                "name": "Heart Aflame",
-                "applicationCategory": "LifestyleApplication",
-                "operatingSystem": "Android, iOS",
-                "offers": {
-                    "@type": "Offer",
-                    "price": "0",
-                    "priceCurrency": "USD"
-                },
-                "description": "Daily biblical devotions grounded in Scripture and historic Christian confessions. Build spiritual habits with 3-minute theologically rich reflections.",
-                "aggregateRating": {
-                    "@type": "AggregateRating",
-                    "ratingValue": "5.0",
-                    "ratingCount": "1"
-                }
-            },
-            {
-                "@type": "WebSite",
-                "name": "Heart Aflame",
-                "url": "https://heartafla.me/",
-                "description": "Daily biblical devotions rooted in truth",
-                "publisher": {
-                    "@type": "Organization",
-                    "name": "Heart Aflame"
-                }
-            },
-            {
-                "@type": "BreadcrumbList",
-                "itemListElement": [
-                    {
-                        "@type": "ListItem",
-                        "position": 1,
-                        "name": "Home",
-                        "item": "https://heartafla.me/"
-                    }
-                ]
-            }
-        ]
-    }
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heart Aflame: Free Daily Reformed Devotional App</title>
+<meta name="description" content="A free Reformed devotional every day: Scripture, a three-minute reflection and a prayer, grounded in the historic confessions. On iPhone, Android and online.">
+<link rel="canonical" href="https://heartafla.me/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Heart Aflame">
+<meta property="og:title" content="Heart Aflame: Free Daily Reformed Devotional App">
+<meta property="og:description" content="A free Reformed devotional every day: Scripture, a three-minute reflection and a prayer, grounded in the historic confessions. On iPhone, Android and online.">
+<meta property="og:url" content="https://heartafla.me/">
+<meta property="og:image" content="https://heartafla.me/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Heart Aflame: a free three-minute Reformed devotional every day">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F8F6F3">
+<meta name="apple-itunes-app" content="app-id=6749877716">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="alternate" type="application/rss+xml" title="Heart Aflame devotionals" href="/feed.xml">
+<link rel="stylesheet" href="/devotional-shared.css">
+<style>
+.main-content { padding: 0; }
+.main-content > .container { max-width: none; padding: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+.hero { padding: 72px 0; }
+.hero .wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: center; }
+.hero h1 { font-size: 50px; line-height: 1.12; margin-bottom: 20px; text-wrap: balance; }
+.hero .lead { font-size: 19px; color: var(--text-secondary); margin-bottom: 28px; max-width: 520px; }
+.hero .store-buttons { justify-content: flex-start; }
+.hero .online { margin-top: 10px; }
+.hero-shot { justify-self: center; width: 270px; height: auto; border-radius: 30px; border: 1px solid var(--border-accent); box-shadow: 0 20px 40px rgba(44,24,16,.15); }
+.band { padding: 64px 0; }
+.band.white { background: var(--bg-card); border-block: 1px solid var(--border-light); }
+.band h2 { font-size: 32px; line-height: 1.25; margin-bottom: 24px; }
+.band .more { margin-top: 22px; }
+.band .card-list { max-width: none; }
+.sample-grid { max-width: none; }
+.latest-card { display: block; background: var(--bg-primary); border: 1px solid var(--border-light); border-left: 4px solid var(--border-accent); border-radius: 16px; padding: 28px; color: var(--text-primary); text-decoration: none; }
+.latest-card:hover { background: #FBF5EA; }
+.latest-card > span { display: block; }
+.latest-title { font-size: 25px; font-weight: 700; line-height: 1.3; }
+.latest-ref { color: var(--accent-strong); font-weight: 600; margin: 6px 0 12px; }
+.latest-text { color: var(--text-secondary); max-width: 720px; }
+.latest-more { margin-top: 14px; font-weight: 600; color: var(--accent-strong); text-decoration: underline; text-underline-offset: 3px; }
+.features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 48px; }
+.features h3 { font-size: 20px; margin-bottom: 6px; }
+.features p, .faq p { color: var(--text-secondary); }
+.faq details { border-top: 1px solid var(--border-light); padding: 16px 0; max-width: 760px; }
+.faq summary { font-weight: 600; font-size: 18px; cursor: pointer; }
+.faq p { margin-top: 8px; }
+.download { background: var(--text-primary); color: white; text-align: center; padding: 64px 0; }
+.download h2 { font-size: 32px; margin-bottom: 10px; }
+.download p { margin-bottom: 24px; }
+@media (max-width: 768px) {
+  .hero { padding: 40px 0 48px; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 36px; }
+  .hero h1 { font-size: 36px; }
+  .hero-shot { width: 220px; }
+  .band { padding: 48px 0; }
+  .band h2, .download h2 { font-size: 26px; }
+  .features { grid-template-columns: 1fr; gap: 24px; }
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://heartafla.me/#website", "name": "Heart Aflame", "url": "https://heartafla.me/", "publisher": {"@id": "https://heartafla.me/#org"}}, {"@type": "Organization", "@id": "https://heartafla.me/#org", "name": "Heart Aflame", "url": "https://heartafla.me/", "logo": "https://heartafla.me/icon-512.png", "email": "hello@heartafla.me", "sameAs": ["https://apps.apple.com/us/app/heart-aflame/id6749877716", "https://play.google.com/store/apps/details?id=com.heartaflame", "https://ko-fi.com/heartaflame"]}, {"@type": "MobileApplication", "name": "Heart Aflame", "operatingSystem": "iOS, Android", "applicationCategory": "LifestyleApplication", "description": "A free daily Reformed devotional app with Scripture, a three-minute reflection, a prayer and audio.", "image": "https://heartafla.me/icon-512.png", "installUrl": "https://heartafla.me/app/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://heartafla.me/#org"}}]}</script>
 </head>
 <body>
-    <header class="header">
-        <div class="container">
-            <nav class="nav">
-                <a href="#" class="logo">
-                    <div class="logo-icon">
-                        <img src="icon.png" alt="Heart Aflame Icon">
-                    </div>
-                    <span class="logo-text">Heart Aflame</span>
-                </a>
-                <ul class="nav-links">
-                    <li><a href="#features">Features</a></li>
-                    <li><a href="#sample">Sample</a></li>
-                    <li><a href="#download">Download</a></li>
-                    <li class="nav-cta-item"><a href="https://ko-fi.com/heartaflame" target="_blank" rel="noopener noreferrer" class="nav-cta"><span class="nav-cta-icon">&#9749;&nbsp;</span>Support Us</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
-    <main>
-        <section class="hero">
-            <div class="container">
-                <h1>Daily Doctrine<br>Rooted in Truth</h1>
-                <p class="subtitle">Biblical devotions for the faithful heart</p>
-                <p class="description">
-                    Cultivate daily spiritual habits with theologically rich, bite-sized devotions grounded in Scripture and the historic confessions. Just 3 minutes a day to anchor your soul in eternal truth.
-                </p>
-                <a href="#download" class="cta-button">Download Now</a>
-            </div>
-        </section>
-
-        <section class="features" id="features">
-            <div class="container">
-                <div class="section-header">
-                    <h2>Scripture. Reflection. Prayer.</h2>
-                </div>
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M19 3H5C3.89 3 3 3.89 3 5V19C3 20.11 3.89 21 5 21H19C20.11 21 21 20.11 21 19V5C21 3.89 20.11 3 19 3ZM19 19H5V5H19V19Z" fill="currentColor"/>
-                                <path d="M7 7H17V9H7V7ZM7 11H17V13H7V11ZM7 15H13V17H7V15Z" fill="currentColor"/>
-                            </svg>
-                        </div>
-                        <h3>Biblical Foundation</h3>
-                        <p>Every devotion begins with God's Word, offering rich exposition rooted in Scripture.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.27 2 8.5C2 5.41 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.08C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.41 22 8.5C22 12.27 18.6 15.36 13.45 20.03L12 21.35Z" fill="currentColor"/>
-                            </svg>
-                        </div>
-                        <h3>Heart Transformation</h3>
-                        <p>Not just head knowledge—devotions designed to kindle affection for Christ and transform daily living.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M17 2H7C5.89 2 5 2.89 5 4V20C5 21.11 5.89 22 7 22H17C18.11 22 19 21.11 19 20V4C19 2.89 18.11 2 17 2ZM17 18H7V6H17V18Z" fill="currentColor"/>
-                                <circle cx="12" cy="19" r="1" fill="currentColor"/>
-                            </svg>
-                        </div>
-                        <h3>Habit-Building Design</h3>
-                        <p>Thoughtfully crafted to help you build consistent spiritual rhythms without overwhelming your day.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="currentColor"/>
-                                <path d="M12 6C8.69 6 6 8.69 6 12C6 15.31 8.69 18 12 18C15.31 18 18 15.31 18 12C18 8.69 15.31 6 12 6ZM12 16C9.79 16 8 14.21 8 12C8 9.79 9.79 8 12 8C14.21 8 16 9.79 16 12C16 14.21 14.21 16 12 16Z" fill="currentColor"/>
-                                <circle cx="12" cy="12" r="2" fill="currentColor"/>
-                            </svg>
-                        </div>
-                        <h3>Theological Depth</h3>
-                        <p>Unlike generic devotionals, every reflection is anchored in historic Christian faith and orthodox understanding of grace.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="sample" id="sample">
-            <div class="container">
-                <div class="section-header">
-                    <h2>Sample Devotion</h2>
-                </div>
-                <div class="app-preview">
-                    <img src="app-screenshot.png" alt="Heart Aflame mobile app interface displaying daily devotional with Scripture passage, theological reflection, and prayer - showcasing the clean, readable design for 3-minute daily biblical devotions" class="app-screenshot">
-                </div>
-            </div>
-        </section>
-
-        <section class="download" id="download">
-            <div class="container">
-                <h2>Download Heart Aflame</h2>
-                <p>Start your daily journey of biblical devotion today</p>
-                <div class="store-buttons">
-                    <a href="https://play.google.com/store/apps/details?id=com.heartaflame&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="store-badge">
-                        <img src="google-play-badge.svg" alt="Get it on Google Play">
-                    </a>
-                    <a href="https://apps.apple.com/us/app/heart-aflame/id6749877716" target="_blank" rel="noopener noreferrer" class="store-badge">
-                        <img src="app-store-badge.svg" alt="Download on the App Store">
-                    </a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <div class="container">
-            <p class="footer-support">Heart Aflame is free. <a href="https://ko-fi.com/heartaflame" target="_blank" rel="noopener noreferrer">&#9749; Support us on Ko-fi</a></p>
-            <p>&copy; 2026 Heart Aflame. Building devotional habits anchored in eternal truth.</p>
-            <p class="footer-links">
-                <a href="/support.html">Support</a>
-                <a href="/privacy">Privacy Policy</a>
-            </p>
-        </div>
-    </footer>
-
-    <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-    </script>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="header"><div class="container"><nav class="nav" aria-label="Main">
+<a href="/" class="logo"><span class="logo-icon"><img src="/icon-192.png" alt="" width="40" height="40"></span><span class="logo-text">Heart Aflame</span></a>
+<ul class="nav-links">
+<li><a href="/today">Today</a></li>
+<li><a href="/samples/">Samples</a></li>
+<li class="nav-cta-item"><a href="/app/" class="nav-cta">Get the app</a></li>
+</ul></nav></div></header>
+<main id="main" class="main-content"><div class="container">
+<section class="hero"><div class="wrap"><div>
+<h1>A daily Reformed devotional in three minutes</h1>
+<p class="lead">Heart Aflame is a free app with Scripture, a short reflection and a prayer for each day, grounded in the historic confessions of the faith.</p>
+<div class="store-buttons">
+<a href="https://apps.apple.com/us/app/heart-aflame/id6749877716" class="store-badge"><img src="/app-store-badge.svg" alt="Download on the App Store" height="50"></a>
+<a href="https://play.google.com/store/apps/details?id=com.heartaflame&amp;referrer=utm_source%3Dheartafla.me%26utm_medium%3Dwebsite" class="store-badge"><img src="/google-play-badge.svg" alt="Get it on Google Play" height="50"></a>
+</div>
+<p class="online"><a href="/today">Or read today's devotional online</a></p>
+</div>
+<img class="hero-shot" src="/app-screenshot.webp" width="600" height="1304" alt="The Heart Aflame app showing a day's Scripture passage and reflection" fetchpriority="high">
+</div></section>
+<section class="band white" id="sample"><div class="wrap"><h2>A taste of what you'll read</h2>
+<!-- build:samples -->
+<div class="sample-grid">
+<figure class="sample-card"><p class="sample-theme">Anxiety</p>
+<blockquote><p>I don’t mean to brag, but I’m really good at anxiety. I don’t even try. It just comes naturally. Some people are bad at it. Like my husband. He doesn’t seem to worry at all. He falls asleep so fast at night. Not me. I like to practice my fear at night before bed.</p></blockquote>
+<figcaption><strong>Fear unbelief.</strong><span>Hebrews 3:12,18-19</span></figcaption></figure>
+<figure class="sample-card"><p class="sample-theme">Dependence</p>
+<blockquote><p>I’ve been meditating on this powerful truth in John 15:5 lately: “Apart from Me you can do nothing.” It’s a bold assertion from our Lord, and I tend to soften it. So I think, “Apart from Jesus, I can do less.” Nope, not less. “Apart from Jesus, I will struggle more.” No, not that either. Apart from Jesus, I can do nothing.</p></blockquote>
+<figcaption><strong>The Needy Christian</strong><span>John 15:5</span></figcaption></figure>
+<figure class="sample-card"><p class="sample-theme">Old Testament stories</p>
+<blockquote><p>He and his family were right where they were supposed to be. In the land where the Lord promised to provide for them. But he goes. He thinks he can solve his own problems. He thinks he knows better than the Lord and so he takes control of this situation.</p>
+<p>Here is where the self-examination begins: When my circumstances don&#x27;t seem optimal, do I trust the Lord and wait on Him, or do I start making my own plans?</p></blockquote>
+<figcaption><strong>Waiting on the Lord</strong><span>Ruth 1:6</span></figcaption></figure>
+<figure class="sample-card"><p class="sample-theme">The Beatitudes</p>
+<blockquote><p>Meek rhymes with weak for a reason, right? They’re synonymous. Just kidding... though, the world would have us believe they are. But in the kingdom Jesus describes, meekness is not weakness — it is strength willingly surrendered.</p></blockquote>
+<figcaption><strong>Becoming Blessed: a series</strong><span>Matthew 5:5</span></figcaption></figure>
+<figure class="sample-card"><p class="sample-theme">Hymns</p>
+<blockquote><p>And as Lyte looked toward heaven, he asked his savior to &quot;hold Thou Thy cross before my closing eyes.” What a request. Lyte didn&#x27;t merely ask for comfort. He asked for the cross—the one thing he felt could cut through the gloomy shadows of nearing death.</p></blockquote>
+<figcaption><strong>In Life and Death - Abide with Me - Verse 5</strong><span>John 14:1–3</span></figcaption></figure>
+<figure class="sample-card"><p class="sample-theme">Prayer</p>
+<blockquote><p>After three petitions that lift our eyes to God&#x27;s name, kingdom, and will, Jesus brings us down to the kitchen table. &quot;Give us this day our daily bread.&quot; The God of the universe wants his children to ask him for lunch.</p>
+<p>That alone is a comfort. No need is too small or too ordinary to bring to your Father.</p></blockquote>
+<figcaption><strong>Teach Us to Pray - Our Daily Bread</strong><span>Matthew 6:11</span></figcaption></figure>
+</div>
+<!-- /build:samples -->
+<p class="more"><a href="/samples/">Read more samples</a></p></div></section>
+<section class="band" id="features"><div class="wrap"><h2>Made for a few quiet minutes each day</h2><div class="features">
+<div><h3>Starts with Scripture</h3><p>Every devotional opens with a Bible passage and stays with it.</p></div><div><h3>Rooted in the Reformed faith</h3><p>Reflections draw on the historic confessions, including the 1689 London Baptist, Westminster, Heidelberg and Belgic.</p></div><div><h3>Read it or listen to it</h3><p>Devotionals come with audio, so you can listen on a walk or in the car.</p></div><div><h3>There when you need it</h3><p>Pick a time and the app reminds you each day.</p></div>
+</div></div></section>
+<section class="band white"><div class="wrap"><h2>Latest devotional</h2>
+<!-- build:latest -->
+<a class="latest-card" href="/devotion/2026-12-23/">
+<span class="devotional-date"><time datetime="2026-12-23">Wednesday, December 23, 2026</time></span>
+<span class="latest-title">Waiting for the Promise: Glory to God in the Highest</span>
+<span class="latest-ref">Luke 2:13–14</span>
+<span class="latest-text">One angel brought the news. Then suddenly the sky was full of them, a multitude of the heavenly host. &quot;Host&quot; is an army word. The armies of heaven had come out, not to make war, but to sing. Their song has two lines. The first is about God: &quot;Glory to God in…</span>
+<span class="latest-more">Read or listen</span></a>
+<!-- /build:latest --></div></section>
+<section class="band faq"><div class="wrap"><h2>Common questions</h2>
+<details><summary>Is Heart Aflame free?</summary><p>Yes. The app and everything on this site are free. Gifts through Ko-fi help cover the costs.</p></details><details><summary>How long does each devotional take?</summary><p>About three minutes to read or listen to. Each one has a Scripture passage, a reflection and a prayer.</p></details><details><summary>What does Heart Aflame believe?</summary><p>The devotionals are written from a Reformed, confessional perspective. They often quote the 1689 London Baptist Confession, the Westminster standards, the Heidelberg Catechism and the Belgic Confession.</p></details><details><summary>Which Bible translation do you use?</summary><p>The English Standard Version (ESV).</p></details><details><summary>Do I need the app?</summary><p>You can read the last seven days on this site. The app has the full collection, day by day, and a daily reminder.</p></details>
+</div></section>
+<section class="download" id="download"><div class="wrap"><h2>Download Heart Aflame</h2><p>Free on iPhone and Android.</p>
+<div class="store-buttons">
+<a href="https://apps.apple.com/us/app/heart-aflame/id6749877716" class="store-badge"><img src="/app-store-badge.svg" alt="Download on the App Store" height="50" loading="lazy"></a>
+<a href="https://play.google.com/store/apps/details?id=com.heartaflame&amp;referrer=utm_source%3Dheartafla.me%26utm_medium%3Dwebsite" class="store-badge"><img src="/google-play-badge.svg" alt="Get it on Google Play" height="50" loading="lazy"></a>
+</div>
+</div></section>
+</div></main>
+<footer class="footer"><div class="container">
+<p class="footer-links"><a href="/today">Today</a> <a href="/samples/">Samples</a> <a href="/app/">Get the app</a></p>
+<p class="footer-links"><a href="https://ko-fi.com/heartaflame" rel="noopener">Support us on Ko-fi</a> <a href="/support.html">Help</a> <a href="/privacy/">Privacy</a> <a href="/feed.xml">RSS</a></p>
+<p>&copy; 2026 Heart Aflame</p>
+</div></footer>
+<script src="/devotional-shared.js" defer></script>
 </body>
 </html>

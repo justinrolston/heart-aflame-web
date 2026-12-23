@@ -57,7 +57,9 @@ function formatText(text) {
     // Wrap each paragraph in <p> tags, and convert single line breaks to <br>
     return paragraphs
         .map(p => {
-            const withBreaks = p.replace(/\r\n|\n/g, '<br>');
+            const withBreaks = p
+                .replace(/(^|[^\w*])\*([^\s*](?:[^*\n]*[^\s*])?)\*(?![\w*])/g, '$1<em>$2</em>')
+                .replace(/\r\n|\n/g, '<br>');
             return `<p>${withBreaks}</p>`;
         })
         .join('');
@@ -71,7 +73,6 @@ function renderDevotional(data) {
         <div class="devotional-header">
             <div class="devotional-date">${formatDateForDisplay(data.date)}</div>
             <h1 class="devotional-title">${escapeHtml(data.title)}</h1>
-            ${data.author ? `<div class="devotional-author">by ${escapeHtml(data.author)}</div>` : ''}
         </div>
 
         <div class="devotional-card">
@@ -162,9 +163,32 @@ function renderDevotional(data) {
     const prevDate = getPreviousDate(data.date);
     html += `
         <div class="devotional-nav">
-            <a href="/devotion/?date=${prevDate}" class="nav-button">← Previous Day</a>
+            <button type="button" class="nav-button" data-share="${escapeHtml(`/devotion/${data.date}/`)}">Share this devotional</button>
+            <a href="/devotion/${prevDate}/" class="nav-button">← Previous day</a>
         </div>
     `;
 
     contentEl.innerHTML = html;
 }
+
+
+// Share buttons: the phone's share sheet where there is one, otherwise copy the link.
+// data-share may hold a path; when it is empty the current page is shared.
+document.addEventListener('click', async event => {
+    const button = event.target.closest('[data-share]');
+    if (!button) return;
+    const url = new URL(button.dataset.share || location.pathname, location.origin).href;
+    const heading = document.querySelector('h1');
+    const label = button.textContent;
+    try {
+        if (navigator.share) {
+            await navigator.share({ title: heading ? heading.textContent : document.title, url });
+        } else {
+            await navigator.clipboard.writeText(url);
+            button.textContent = 'Link copied';
+            setTimeout(() => { button.textContent = label; }, 2500);
+        }
+    } catch (error) {
+        if (error.name !== 'AbortError') window.prompt('Copy this link:', url);
+    }
+});

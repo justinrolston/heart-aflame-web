@@ -2,16 +2,11 @@
 
 A static website for the Heart Aflame confessional devotional app, featuring a marketing landing page with email collection, daily devotional viewing pages, and a design system inspired by Reformed Micro Learning.
 
-## Features
+## How it works
 
-- **Marketing Landing Page** (`index.html`) - Email signup for early access
-- **Devotional Viewing**:
-  - `/today` - Always displays today's devotional
-  - `/devotion/?date=YYYY-MM-DD` - View any devotional by date
-- **Audio Support** - HTML5 audio player for devotionals with MP3 files
-- **Date Navigation** - Browse backward through devotionals with "Previous Day" links
-- **API Integration** - Dynamic content from `admin.heartafla.me` API
-- **Shared Code Architecture** - Reusable CSS and JavaScript for maintainability
+- `scripts/build_site.py` fetches every published devotional and writes a page for each (the last seven days in full, older ones as short previews), plus the samples page, sitemap and RSS feed.
+- A GitHub Action runs it every night. No dependencies beyond Python 3.
+- See `CLAUDE.md` for the file map, rules and commands.
 
 ## Design System
 
