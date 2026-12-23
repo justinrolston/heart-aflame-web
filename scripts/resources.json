@@ -9,19 +9,34 @@
           "title": "New Morning Mercies",
           "author": "Paul David Tripp",
           "note": "A year of short, honest readings on how the gospel meets ordinary life. A good first daily devotional.",
-          "url": "https://wtsbooks.com/products/new-morning-mercies-a-daily-gospel-devotional-9781433592300"
+          "url": "https://wtsbooks.com/products/new-morning-mercies-a-daily-gospel-devotional-9781433592300",
+          "cover": "9781433592300.webp",
+          "free": {
+            "text": "Try 15 days free on the Bible App",
+            "url": "https://www.bible.com/reading-plans/13613"
+          }
         },
         {
           "title": "Truth for Life: 365 Daily Devotions",
           "author": "Alistair Begg",
           "note": "A clear, warm page a day that stays close to the Bible passage.",
-          "url": "https://wtsbooks.com/products/truth-for-life-365-daily-devotions-9781784985851"
+          "url": "https://wtsbooks.com/products/truth-for-life-365-daily-devotions-9781784985851",
+          "cover": "9781784985851.webp",
+          "free": {
+            "text": "Read or listen to today's devotional free at Truth For Life",
+            "url": "https://www.truthforlife.org/devotionals/alistair-begg/"
+          }
         },
         {
           "title": "Morning and Evening",
           "author": "Charles Spurgeon",
           "note": "The classic, with one reading to start the day and one to end it. This edition uses the ESV.",
-          "url": "https://wtsbooks.com/products/morning-and-evening-a-new-edition-of-the-classic-devotional-based-on-the-holy-bible-english-standard-version-9781433598661"
+          "url": "https://wtsbooks.com/products/morning-and-evening-a-new-edition-of-the-classic-devotional-based-on-the-holy-bible-english-standard-version-9781433598661",
+          "cover": "9781433598661.webp",
+          "free": {
+            "text": "Read Spurgeon's original wording free online",
+            "url": "https://ccel.org/ccel/spurgeon/morneve"
+          }
         }
       ]
     },
@@ -32,25 +47,37 @@
           "title": "For the Love of God, Volume 1",
           "author": "D. A. Carson",
           "note": "Pairs a daily comment with a plan for reading through the Bible. Best if you want to read whole chapters.",
-          "url": "https://wtsbooks.com/products/for-the-love-of-god-vol-1-d-a-carson-9781581348156"
+          "url": "https://wtsbooks.com/products/for-the-love-of-god-vol-1-d-a-carson-9781581348156",
+          "cover": "9781581348156.webp",
+          "free": {
+            "text": "Download it free from The Gospel Coalition",
+            "url": "https://www.thegospelcoalition.org/publication/for-the-love-of-god-volume-1/"
+          }
         },
         {
           "title": "The One Year Book of Discovering Jesus in the Old Testament",
           "author": "Nancy Guthrie",
           "note": "Moves from Genesis to Malachi in a year, showing how it all points to Christ.",
-          "url": "https://wtsbooks.com/products/the-one-year-book-of-discovering-jesus-in-the-old-testament-nancy-guthrie-9781414335902"
+          "url": "https://wtsbooks.com/products/the-one-year-book-of-discovering-jesus-in-the-old-testament-nancy-guthrie-9781414335902",
+          "cover": "9781414335902.webp"
         },
         {
           "title": "The Songs of Jesus",
           "author": "Timothy Keller",
           "note": "A year in the Psalms, with a short reflection and prayer each day.",
-          "url": "https://wtsbooks.com/products/the-songs-of-jesus-a-year-of-daily-devotions-in-the-psalms-keller-tim-9780525955146"
+          "url": "https://wtsbooks.com/products/the-songs-of-jesus-a-year-of-daily-devotions-in-the-psalms-keller-tim-9780525955146",
+          "cover": "9780525955146.webp"
         },
         {
           "title": "In the Lord I Take Refuge",
           "author": "Dane Ortlund",
           "note": "150 devotions, one for each Psalm. Good if a full year feels like too much.",
-          "url": "https://wtsbooks.com/products/in-the-lord-i-take-refuge-hardcover-150-daily-devotions-through-the-psalms-9781433577703"
+          "url": "https://wtsbooks.com/products/in-the-lord-i-take-refuge-hardcover-150-daily-devotions-through-the-psalms-9781433577703",
+          "cover": "9781433577703.webp",
+          "free": {
+            "text": "Try 31 days free on the Bible App",
+            "url": "https://www.bible.com/reading-plans/38424-in-the-lord-i-take-refuge-31-days-in-the-psalms"
+          }
         }
       ]
     },
@@ -61,19 +88,26 @@
           "title": "The Power of the Gospel: A Year in Romans",
           "author": "R. C. Sproul",
           "note": "A year in one letter, from a teacher known for making big truths clear.",
-          "url": "https://wtsbooks.com/products/power-of-the-gospel-a-year-in-romans-9781642895926"
+          "url": "https://wtsbooks.com/products/power-of-the-gospel-a-year-in-romans-9781642895926",
+          "cover": "9781642895926.webp"
         },
         {
           "title": "Taste and See",
           "author": "John Piper",
           "note": "125 longer meditations on seeing and enjoying God in all of life.",
-          "url": "https://wtsbooks.com/products/taste-and-see-125-meditations-for-the-godward-life-revised-9781433596032"
+          "url": "https://wtsbooks.com/products/taste-and-see-125-meditations-for-the-godward-life-revised-9781433596032",
+          "cover": "9781433596032.webp"
         },
         {
           "title": "Daily Doctrine",
           "author": "Kevin DeYoung",
           "note": "What Christians believe and why, a short piece at a time over a year.",
-          "url": "https://wtsbooks.com/products/daily-doctrine-a-one-year-guide-to-systematic-theology-9781433572852"
+          "url": "https://wtsbooks.com/products/daily-doctrine-a-one-year-guide-to-systematic-theology-9781433572852",
+          "cover": "9781433572852.webp",
+          "free": {
+            "text": "Listen to the free podcast based on the book",
+            "url": "https://www.crossway.org/articles/introducing-the-podcast-doctrine-matters-with-kevin-deyoung/"
+          }
         }
       ]
     },
@@ -84,13 +118,23 @@
           "title": "The Valley of Vision",
           "author": "Arthur Bennett, editor",
           "note": "Puritan prayers to read slowly, for days when you can't find your own words.",
-          "url": "https://wtsbooks.com/products/valley-of-vision-arthur-bennett-9780851512280"
+          "url": "https://wtsbooks.com/products/valley-of-vision-arthur-bennett-9780851512280",
+          "cover": "9780851512280.webp",
+          "free": {
+            "text": "Read some of the prayers free from the publisher",
+            "url": "https://banneroftruth.org/us/devotional-series/the-valley-of-vision-devotional/"
+          }
         },
         {
           "title": "Be Thou My Vision",
           "author": "Jonathan Gibson",
           "note": "A 31-day order of worship with Scripture, confession, praise and prayer. Good for a fresh start.",
-          "url": "https://wtsbooks.com/products/be-thou-my-vision-a-liturgy-for-daily-worship-9781433578199"
+          "url": "https://wtsbooks.com/products/be-thou-my-vision-a-liturgy-for-daily-worship-9781433578199",
+          "cover": "9781433578199.webp",
+          "free": {
+            "text": "Try 7 days free on the Bible App",
+            "url": "https://www.bible.com/reading-plans/38434"
+          }
         }
       ]
     }

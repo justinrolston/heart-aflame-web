@@ -193,6 +193,7 @@ HEADER = """<a class="skip-link" href="#main">Skip to content</a>
 <ul class="nav-links">
 <li><a href="/today">Today</a></li>
 <li><a href="/samples/">Samples</a></li>
+<li><a href="/resources/">Resources</a></li>
 <li class="nav-cta-item"><a href="/app/" class="nav-cta">Get the app</a></li>
 </ul></nav></div></header>"""
 
@@ -358,16 +359,26 @@ def samples_page(samples, week):
                 body, [breadcrumbs([("Home", "/"), ("Samples", "/samples/")])])
 
 
+def cover(book):
+    # alt is empty because the title is right beside it
+    return f'<img src="/resources/covers/{book["cover"]}" alt="" width="88" height="132" loading="lazy">' if book.get("cover") else ""
+
+
+def free(book):
+    f = book.get("free")
+    return f'<p class="book-free"><a href="{esc(f["url"])}" rel="noopener">{esc(f["text"])}</a></p>' if f else ""
+
+
 def resources_page(res):
     query = res["affiliate_query"]
     rel = "sponsored noopener" if query else "noopener"
     link = lambda url: esc(url + ("?" + query if query else ""))
     groups = "".join(f"""<section class="week"><h2>{esc(g["heading"])}</h2><ul class="book-list">{"".join(
-        f'<li><h3><a href="{link(b["url"])}" rel="{rel}">{esc(b["title"])}</a></h3>'
-        f'<p class="book-author">{esc(b["author"])}</p><p>{esc(b["note"])}</p></li>' for b in g["books"])}</ul></section>""" for g in res["groups"])
-    note = "Links go to Westminster Bookstore."
+        f'<li>{cover(b)}<div><h3><a href="{link(b["url"])}" rel="{rel}">{esc(b["title"])}</a></h3>'
+        f'<p class="book-author">{esc(b["author"])}</p><p>{esc(b["note"])}</p>{free(b)}</div></li>' for b in g["books"])}</ul></section>""" for g in res["groups"])
+    note = "Many of these have something free to read or hear first, linked under the book. If one helps you, a printed copy is worth keeping beside your Bible. Book titles link to Westminster Bookstore."
     if query:
-        note += " Heart Aflame may earn a commission when you buy through them, at no extra cost to you."
+        note += " Heart Aflame may earn a commission when you buy through those links, at no extra cost to you."
     if res["reader_code"]:
         note += f" Use code {res['reader_code']} at checkout for a discount."
     body = "\n".join([
