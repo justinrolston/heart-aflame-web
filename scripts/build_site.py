@@ -307,6 +307,9 @@ def preview_body(d):
 <p class="preview-note">This is the opening of a past devotional. <a href="/today">Read today's in full</a>, or get a new one every day in the free app.</p>"""]
 
 
+GIVE = '''<p class="give-line">Heart Aflame is free. If it's helped you, <a href="https://ko-fi.com/heartaflame" rel="noopener">you can help keep it going</a>.</p>'''
+
+
 def devotional_page(d, prev, nxt):
     title = f'{d["title"]} | {d["ref"]} Devotional' if d["ref"] else d["title"]
     if d["repeat_title"]:
@@ -323,7 +326,7 @@ def devotional_page(d, prev, nxt):
 <p class="devotional-date"><time datetime="{d["date"]}">{long_date(d["day"])}</time></p>
 <h1 class="devotional-title">{esc(d["title"])}</h1>
 </header>
-<div class="devotional-card">""", *(full_body(d) if d["full"] else preview_body(d)), "</div>", nav, APP_CTA,
+<div class="devotional-card">""", *(full_body(d) if d["full"] else preview_body(d)), "</div>", nav, APP_CTA, *([GIVE] if d["full"] else []),
         '<p class="share-row"><a href="/samples/">See more samples</a></p>', "</article>"])
 
     org = {"@type": "Organization", "name": "Heart Aflame", "url": SITE + "/",

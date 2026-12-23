@@ -493,6 +493,7 @@ a { color: var(--accent-strong); }
 .book-free { margin-top: 10px; font-size: 15px; }
 .book-free a { color: var(--text-accent); }
 .book-note { max-width: 800px; margin: -16px auto 0; font-size: 15px; color: var(--text-accent); }
+.give-line { text-align: center; margin-top: 28px; color: var(--text-secondary); }
 .preview-note { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border-light); color: var(--text-secondary); }
 
 .footer { padding: 40px 0; background: var(--bg-card); border-top: 1px solid var(--border-light); text-align: center; color: var(--text-accent); font-size: 15px; }

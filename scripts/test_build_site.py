@@ -55,6 +55,12 @@ class BuildTest(unittest.TestCase):
         self.assertIn('href="https://shop.test/a?ref=ha" rel="sponsored noopener"', paid)
         self.assertIn("may earn a commission", paid)
 
+    def test_giving_line_only_on_full_devotionals(self):
+        self.build([raw("2026-05-01"), raw("2026-06-09")])
+        page = lambda day: (self.root / f"devotion/{day}/index.html").read_text()
+        self.assertIn("give-line", page("2026-06-09"))
+        self.assertNotIn("give-line", page("2026-05-01"))
+
     def test_free_links_never_carry_the_affiliate_query(self):
         book = dict(title="A", author="B", note="C", url="https://shop.test/a", free=dict(text="Read free", url="https://free.test/a"))
         text = b.resources_page(dict(RES, affiliate_query="ref=ha", groups=[dict(heading="H", books=[book])]))

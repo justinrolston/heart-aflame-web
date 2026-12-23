@@ -21,7 +21,7 @@ Heart Aflame is the public website for a free daily devotional app: a landing pa
 - `devotional-shared.css`, `devotional-shared.js` - shared by all pages
 - `scripts/samples.json` - which excerpts to show. Each is cut from the live devotional between `start` and `end`; `home: true` also puts it on the homepage. An excerpt whose words changed is left out with a warning.
 - `scripts/resources.json` - books on `/resources/`. Setting `affiliate_query` adds it to every book link and shows the disclosure. `cover` is a file in `resources/covers/` (edited by hand, 220px wide WebP). `free` links a free version or sample: official or public domain sources only, never with the affiliate query.
-- The header, footer and app prompt are repeated in the hand-edited pages; if you change them in `build_site.py`, change them there too.
+- The header, footer and app prompt are repeated in the hand-edited pages; if you change them in `build_site.py`, change them there too. The same goes for the giving line in `today.html`.
 
 ### Rules
 - Only devotionals with `readyToPublish: true` and a date of today or earlier (US Eastern) may be published.
