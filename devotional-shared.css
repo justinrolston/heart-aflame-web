@@ -484,6 +484,12 @@ a { color: var(--accent-strong); }
 .sample-card blockquote p + p { margin-top: 10px; }
 .sample-card figcaption { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-light); font-size: 15px; }
 .sample-card figcaption span { display: block; color: var(--text-accent); }
+.book-list { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.book-list li { padding: 22px 24px; background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 16px; }
+.book-list h3 { font-size: 19px; line-height: 1.35; }
+.book-list h3 a { color: var(--accent-strong); }
+.book-author { font-size: 15px; color: var(--text-accent); margin-bottom: 8px; }
+.book-note { max-width: 800px; margin: -16px auto 0; font-size: 15px; color: var(--text-accent); }
 .preview-note { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border-light); color: var(--text-secondary); }
 
 .footer { padding: 40px 0; background: var(--bg-card); border-top: 1px solid var(--border-light); text-align: center; color: var(--text-accent); font-size: 15px; }
@@ -498,6 +504,7 @@ a { color: var(--accent-strong); }
     .main-content { padding: 32px 0 64px; }
     .page-head h1 { font-size: 30px; }
     .sample-grid { columns: 1; }
+    .book-list { grid-template-columns: 1fr; }
     .devo-list a { flex-direction: column; gap: 2px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

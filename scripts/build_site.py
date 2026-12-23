@@ -210,7 +210,7 @@ APP_CTA = f"""<aside class="app-cta">
 
 def footer():
     return f"""<footer class="footer"><div class="container">
-<p class="footer-links"><a href="/today">Today</a> <a href="/samples/">Samples</a> <a href="/app/">Get the app</a></p>
+<p class="footer-links"><a href="/today">Today</a> <a href="/samples/">Samples</a> <a href="/resources/">Resources</a> <a href="/app/">Get the app</a></p>
 <p class="footer-links"><a href="https://ko-fi.com/heartaflame" rel="noopener">Support us on Ko-fi</a> <a href="/support.html">Help</a> <a href="/privacy/">Privacy</a> <a href="/feed.xml">RSS</a></p>
 <p>Scripture quotations are from the ESV® Bible, © 2001 by Crossway. Used by permission.</p>
 <p>&copy; {dt.date.today().year} Heart Aflame</p>
@@ -358,6 +358,26 @@ def samples_page(samples, week):
                 body, [breadcrumbs([("Home", "/"), ("Samples", "/samples/")])])
 
 
+def resources_page(res):
+    query = res["affiliate_query"]
+    rel = "sponsored noopener" if query else "noopener"
+    link = lambda url: esc(url + ("?" + query if query else ""))
+    groups = "".join(f"""<section class="week"><h2>{esc(g["heading"])}</h2><ul class="book-list">{"".join(
+        f'<li><h3><a href="{link(b["url"])}" rel="{rel}">{esc(b["title"])}</a></h3>'
+        f'<p class="book-author">{esc(b["author"])}</p><p>{esc(b["note"])}</p></li>' for b in g["books"])}</ul></section>""" for g in res["groups"])
+    note = "Links go to Westminster Bookstore."
+    if query:
+        note += " Heart Aflame may earn a commission when you buy through them, at no extra cost to you."
+    if res["reader_code"]:
+        note += f" Use code {res['reader_code']} at checkout for a discount."
+    body = "\n".join([
+        heading("Books for your time with God", "Heart Aflame is a three-minute start. When you want to linger, these are longer devotionals we think are worth your time."),
+        f'<p class="book-note">{esc(note)}</p>', groups, APP_CTA])
+    return page("/resources/", "Recommended Devotional Books | Heart Aflame",
+                "Longer daily devotionals worth your time, from Paul David Tripp, Alistair Begg, R. C. Sproul, John Piper, Charles Spurgeon and others.",
+                body, [breadcrumbs([("Home", "/"), ("Resources", "/resources/")])])
+
+
 # ---------- feeds and lists ----------
 
 def rss(devos):
@@ -390,6 +410,7 @@ def llms(count):
 - [Get the app]({SITE}/app/)
 - [Today's devotional]({SITE}/today)
 - [Sample devotionals]({SITE}/samples/)
+- [Recommended devotional books]({SITE}/resources/)
 - [RSS feed]({SITE}/feed.xml)
 """
 
@@ -414,7 +435,7 @@ def latest_card(d):
 
 # ---------- build ----------
 
-def build(raws, today, root, curated):
+def build(raws, today, root, curated, resources):
     devos = select(raws, today)
     if not devos:
         raise RuntimeError("no published devotionals; refusing to build")
@@ -429,12 +450,13 @@ def build(raws, today, root, curated):
              devotional_page(d, devos[i - 1] if i else None, devos[i + 1] if i + 1 < len(devos) else None)
              for i, d in enumerate(devos)}
     files["samples/index.html"] = samples_page(samples, week)
+    files["resources/index.html"] = resources_page(resources)
     files["feed.xml"] = rss(devos)
     files["llms.txt"] = llms(len(devos))
     files["sitemap.xml"] = sitemap(
         [("/", devos[-1]["date"]), ("/today", devos[-1]["date"]), ("/samples/", devos[-1]["date"]), ("/app/", None)]
         + [(d["path"], d["modified"]) for d in reversed(devos) if d["canonical"] == d["path"]]
-        + [("/support.html", None), ("/privacy/", None)])
+        + [("/resources/", None), ("/support.html", None), ("/privacy/", None)])
     home = replace_block((root / "index.html").read_text(), "latest", latest_card(devos[-1]))
     files["index.html"] = replace_block(home, "samples", sample_cards([x for x in samples if x["home"]]))
 
@@ -455,7 +477,8 @@ def main():
     today = dt.datetime.now(ZoneInfo("America/New_York")).date()
     raws = json.loads(Path(a.data).read_text()) if a.data else fetch_all(today)
     curated = json.loads((ROOT / "scripts/samples.json").read_text())
-    print(json.dumps(build(raws, today, ROOT, curated)))
+    resources = json.loads((ROOT / "scripts/resources.json").read_text())
+    print(json.dumps(build(raws, today, ROOT, curated, resources)))
 
 
 if __name__ == "__main__":

@@ -9,6 +9,9 @@ import build_site as b
 
 TODAY = dt.date(2026, 6, 10)
 
+RES = dict(affiliate_query="", reader_code="", groups=[dict(heading="Daily", books=[
+    dict(title="A Book", author="An Author", note="Good.", url="https://shop.test/a")])])
+
 
 def raw(date, **kw):
     d = dict(date=date, title=f"Title {date}", scriptureRef="John 3:16", scriptureText="VERSETEXT",
@@ -31,7 +34,7 @@ class BuildTest(unittest.TestCase):
         self.tmp.cleanup()
 
     def build(self, raws, samples=()):
-        return b.build(raws, TODAY, self.root, samples)
+        return b.build(raws, TODAY, self.root, samples, RES)
 
     def test_writers_names_never_published(self):
         self.build([raw("2026-06-01", author="Some Writer"), raw("2026-06-09", author="Some Writer")],
@@ -44,6 +47,13 @@ class BuildTest(unittest.TestCase):
         self.build([raw("2026-06-09")])
         for f in list(self.root.rglob("*.html")) + [self.root / "feed.xml"]:
             self.assertNotIn("reformed", f.read_text().lower(), f)
+
+    def test_affiliate_links_are_always_disclosed(self):
+        plain = b.resources_page(RES)
+        self.assertNotIn("commission", plain)
+        paid = b.resources_page(dict(RES, affiliate_query="ref=ha"))
+        self.assertIn('href="https://shop.test/a?ref=ha" rel="sponsored noopener"', paid)
+        self.assertIn("may earn a commission", paid)
 
     def test_drafts_and_future_never_published(self):
         self.build([raw("2026-06-08"), raw("2026-06-09", readyToPublish=False, title="SECRETDRAFT"),

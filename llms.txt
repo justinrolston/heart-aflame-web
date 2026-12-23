@@ -5,4 +5,5 @@
 - [Get the app](https://heartafla.me/app/)
 - [Today's devotional](https://heartafla.me/today)
 - [Sample devotionals](https://heartafla.me/samples/)
+- [Recommended devotional books](https://heartafla.me/resources/)
 - [RSS feed](https://heartafla.me/feed.xml)
