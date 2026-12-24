@@ -375,9 +375,13 @@ def free(book):
 def resources_page(res):
     query = res["affiliate_query"]
     rel = "sponsored noopener" if query else "noopener"
-    link = lambda url: esc(url + ("?" + query if query else ""))
+
+    def title_link(b):  # "shop": false marks an entry that is not on Westminster Bookstore
+        paid = query and b.get("shop", True)
+        return f'<a href="{esc(b["url"] + ("?" + query if paid else ""))}" rel="{rel if paid else "noopener"}">{esc(b["title"])}</a>'
+
     groups = "".join(f"""<section class="week"><h2>{esc(g["heading"])}</h2><ul class="book-list">{"".join(
-        f'<li>{cover(b)}<div><h3><a href="{link(b["url"])}" rel="{rel}">{esc(b["title"])}</a></h3>'
+        f'<li>{cover(b)}<div><h3>{title_link(b)}</h3>'
         f'<p class="book-author">{esc(b["author"])}</p><p>{esc(b["note"])}</p>{free(b)}</div></li>' for b in g["books"])}</ul></section>""" for g in res["groups"])
     note = "Many of these have something free to read or hear first, linked under the book. If one helps you, a printed copy is worth keeping beside your Bible. Book titles link to Westminster Bookstore."
     if query:

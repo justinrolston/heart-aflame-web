@@ -66,6 +66,11 @@ class BuildTest(unittest.TestCase):
         text = b.resources_page(dict(RES, affiliate_query="ref=ha", groups=[dict(heading="H", books=[book])]))
         self.assertIn('href="https://free.test/a" rel="noopener"', text)
 
+    def test_non_shop_entries_never_carry_the_affiliate_query(self):
+        book = dict(title="A", author="B", note="C", url="https://free.test/plans", shop=False)
+        text = b.resources_page(dict(RES, affiliate_query="ref=ha", groups=[dict(heading="H", books=[book])]))
+        self.assertIn('href="https://free.test/plans" rel="noopener"', text)
+
     def test_drafts_and_future_never_published(self):
         self.build([raw("2026-06-08"), raw("2026-06-09", readyToPublish=False, title="SECRETDRAFT"),
                     raw("2026-06-11", title="SECRETFUTURE")])

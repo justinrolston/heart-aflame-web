@@ -78,6 +78,14 @@
             "text": "Try 31 days free on the Bible App",
             "url": "https://www.bible.com/reading-plans/38424-in-the-lord-i-take-refuge-31-days-in-the-psalms"
           }
+        },
+        {
+          "title": "Free Bible Reading Plans",
+          "author": "Ligonier Ministries",
+          "note": "A free list of plans to download or follow online, from a few months to three years. Pick one that fits your pace. No signup needed.",
+          "url": "https://www.ligonier.org/posts/bible-reading-plans",
+          "cover": "ligonier-reading-plans.jpg",
+          "shop": false
         }
       ]
     },
@@ -90,6 +98,17 @@
           "note": "A year in one letter, from a teacher known for making big truths clear.",
           "url": "https://wtsbooks.com/products/power-of-the-gospel-a-year-in-romans-9781642895926",
           "cover": "9781642895926.webp"
+        },
+        {
+          "title": "Things Unseen: One Year of Reflections on the Christian Life",
+          "author": "Sinclair B. Ferguson",
+          "note": "Weekday readings for a year, with a new theme each week, adapted from Ferguson's podcast.",
+          "url": "https://www.wtsbooks.com/products/things-unseen-one-year-of-reflections-on-the-christian-life-9781642896404",
+          "cover": "9781642896404.jpg",
+          "free": {
+            "text": "Listen to the free Things Unseen podcast from Ligonier",
+            "url": "https://learn.ligonier.org/podcasts/things-unseen-with-sinclair-ferguson"
+          }
         },
         {
           "title": "Taste and See",
