@@ -410,21 +410,22 @@ PLAN_NOTES = {
     "ot-weekdays": "About three or four chapters a day. Weekends to catch up or rest.",
     "ot-daily": "About two or three chapters a day.",
     "bible-weekdays": "About four or five chapters a day, one of them from the New Testament. Weekends to catch up or rest.",
-    "bible-daily": "About two or three Old Testament chapters every day, plus a New Testament chapter on weekdays.",
+    "bible-daily": "About two or three Old Testament chapters every day, plus a New Testament chapter five days a week.",
 }
 START_HERE = "nt-weekdays"
-DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 PLAN_CSS = '<link rel="stylesheet" href="/bible-reading.css">\n'
 LANDSCAPE = "<style>@page { size: letter landscape; } @media print { .plan .readings { font-size: 7.5pt; line-height: 1.08; } .plan .plan-days li { padding-top: 0.5pt; padding-bottom: 0.5pt; } }</style>\n"  # seven columns need the width
 
 
-def plan_start(today):
-    """The plans start together on the first Monday of the year. Once 52 weeks have
-    passed, the nightly build moves every date on to the next year by itself."""
+def plan_start(today, every_day=False):
+    """Every-day plans start on January 1, whatever day of the week that is; Monday to
+    Friday plans start on the first Monday of the year. Once a plan's 52 weeks have
+    passed, the nightly build moves its dates on to the next year by itself."""
     year = 2027
     while True:
         start = dt.date(year, 1, 1)
-        start += dt.timedelta(-start.weekday() % 7)
+        if not every_day:
+            start += dt.timedelta(-start.weekday() % 7)
         if today < start + dt.timedelta(weeks=52):
             return start
         year += 1
@@ -438,8 +439,9 @@ def month_day_year(day):
     return f"{month_day(day)}, {day.year}"
 
 
-def reading_index(plans, start):
+def reading_index(plans, today):
     """One column for each of New Testament, Old Testament and Whole Bible."""
+    daily, weekdays = plan_start(today, every_day=True), plan_start(today)
     groups = {}
     for key, plan in plans.items():
         badge = '<span class="start-here">Start here</span>' if key == START_HERE else ""
@@ -452,7 +454,8 @@ def reading_index(plans, start):
         heading("Bible Reading", "Read through the Bible. One good way to spend time in God's Word this year. "
                 "Choose what to read and how often."),
         f'<div class="plan-choices">\n{choices}</div>',
-        f'<p class="plan-after">Each plan is 52 weeks, with a date for every reading, starting Monday, {month_day_year(start)}. '
+        f'<p class="plan-after">Each plan is 52 weeks, with a date for every reading. Every day plans start {daily:%A}, {month_day_year(daily)}. '
+        f'Monday to Friday plans start {weekdays:%A}, {month_day_year(weekdays)}. '
         'Joining later? Start with today\'s reading, or begin at Week 1 and ignore the dates. Read from your phone, or print '
         'a plan and tick off the days. This is one way to read, not the only way. You will find other plans and books on the '
         '<a href="/resources/">Resources</a> page.</p>',
@@ -463,35 +466,36 @@ def reading_index(plans, start):
                 body, [breadcrumbs([("Home", "/"), ("Bible Reading", "/bible-reading/")])], extra_head=PLAN_CSS)
 
 
-def plan_week(number, days, monday):
+def plan_week(number, days, first):
     items = []
-    for i, (name, readings) in enumerate(zip(DAYS, days)):
-        day = monday + dt.timedelta(i)
+    for i, readings in enumerate(days):
+        day = first + dt.timedelta(i)
         links = " ".join(f'<a href="{esc(r["url"])}" target="_blank" rel="noopener">{esc(r["label"])}</a>'
                          for r in readings)
         # The box is for ticking off on paper; the stylesheet only shows it in print.
         items.append(f'<li id="{day}"><span class="box" aria-hidden="true"></span>'
-                     f'<span class="day-name" aria-hidden="true">{name[:3]}, {month_day(day, "%b")}</span>'
+                     f'<span class="day-name" aria-hidden="true">{day:%a}, {month_day(day, "%b")}</span>'
                      f'<span class="day-paper" aria-hidden="true">{day.day}</span>'
-                     f'<span class="vh">{name}, {month_day(day)}:</span><span class="readings">{links}</span></li>\n')
-    last = monday + dt.timedelta(len(days) - 1)
-    dates = f"{month_day(monday)}–{last.day}" if last.month == monday.month else f"{month_day(monday, '%b')} – {month_day(last, '%b')}"
+                     f'<span class="vh">{day:%A}, {month_day(day)}:</span><span class="readings">{links}</span></li>\n')
+    last = first + dt.timedelta(len(days) - 1)
+    dates = f"{month_day(first)}–{last.day}" if last.month == first.month else f"{month_day(first, '%b')} – {month_day(last, '%b')}"
     return (f'<section class="plan-week" id="week-{number}"><h2><span class="week-word">Week </span>{number}'
             f'<span class="week-dates"> · {dates}</span>'
-            f'<span class="week-paper" aria-hidden="true">{month_day(monday, "%b")}</span></h2>'
+            f'<span class="week-paper" aria-hidden="true">{month_day(first, "%b")}</span></h2>'
             f'<a class="to-weeks" href="#weeks" aria-label="All weeks, from week {number}">All weeks ↑</a>\n'
             f'<ol class="plan-days">\n{"".join(items)}</ol></section>\n')
 
 
-def plan_page(key, plan, start):
+def plan_page(key, plan, today):
     path, title, pace, weeks = f"/bible-reading/{key}/", plan["title"], plan["pace"], plan["weeks"]
+    start = plan_start(today, every_day=len(weeks[0]) == 7)
     note = f'<p class="plan-about">{esc(PLAN_NOTES[key])}</p>\n' if key in PLAN_NOTES else ""
-    columns = "".join(f"<span>{d[:3]}</span>" for d in DAYS[:len(weeks[0])])
-    mondays = [start + dt.timedelta(weeks=n) for n in range(len(weeks))]
-    end = mondays[-1] + dt.timedelta(len(weeks[-1]) - 1)
+    columns = "".join(f"<span>{start + dt.timedelta(n):%a}</span>" for n in range(len(weeks[0])))
+    week_starts = [start + dt.timedelta(weeks=n) for n in range(len(weeks))]
+    end = week_starts[-1] + dt.timedelta(len(weeks[-1]) - 1)
     span = f"{month_day(start) if start.year == end.year else month_day_year(start)} to {month_day_year(end)}"
     jumps = "".join(f'<li><a href="#week-{n}" aria-label="Week {n}, {month_day(m)}">{n}<span>{month_day(m, "%b")}</span></a></li>'
-                    for n, m in enumerate(mondays, 1))
+                    for n, m in enumerate(week_starts, 1))
     body = f"""<div class="reading-plan">
 <p class="plan-back"><a href="/bible-reading/">← All reading plans</a></p>
 <div class="page-head"><h1>{esc(title)}</h1>
@@ -505,7 +509,7 @@ def plan_page(key, plan, start):
 </div>
 <div class="plan">
 <div class="plan-cols" aria-hidden="true"><div><span>Week</span>{columns}</div></div>
-{"".join(plan_week(n, days, m) for n, (days, m) in enumerate(zip(weeks, mondays), 1))}</div>
+{"".join(plan_week(n, days, m) for n, (days, m) in enumerate(zip(weeks, week_starts), 1))}</div>
 </div>
 {APP_CTA}"""
     return page(path, f"{title} Reading Plan, {pace} | Heart Aflame",
@@ -591,9 +595,9 @@ def build(raws, today, root, curated, resources, plans):
              for i, d in enumerate(devos)}
     files["samples/index.html"] = samples_page(samples, week)
     files["resources/index.html"] = resources_page(resources)
-    files["bible-reading/index.html"] = reading_index(plans, plan_start(today))
+    files["bible-reading/index.html"] = reading_index(plans, today)
     for key, plan in plans.items():
-        files[f"bible-reading/{key}/index.html"] = plan_page(key, plan, plan_start(today))
+        files[f"bible-reading/{key}/index.html"] = plan_page(key, plan, today)
     files["feed.xml"] = rss(devos)
     files["llms.txt"] = llms(len(devos), plans)
     files["sitemap.xml"] = sitemap(

@@ -202,13 +202,19 @@ class BuildTest(unittest.TestCase):
         for key, plan in PLANS.items():
             page = (self.root / f"bible-reading/{key}/index.html").read_text()
             size = len(plan["weeks"][0])
-            for n in range(52 * 7):
+            for n in range(-3, 52 * 7):
                 day = dt.date(2027, 1, 4) + dt.timedelta(n)
+                shown = int(n < 361 if size == 7 else n >= 0 and day.weekday() < 5)
                 spoken = f'<span class="vh">{day:%A}, {day:%B} {day.day}:</span>'
-                self.assertEqual(page.count(f'<li id="{day}">'), int(day.weekday() < size), (key, day))
-                self.assertEqual(page.count(spoken), int(day.weekday() < size), (key, day))
-            self.assertIn("January 4 to December 31, 2027" if size == 5 else "January 4, 2027 to January 2, 2028", page)
+                self.assertEqual(page.count(f'<li id="{day}">'), shown, (key, day))
+                self.assertEqual(page.count(spoken), shown, (key, day))
+            self.assertIn("January 4 to December 31, 2027" if size == 5 else "January 1 to December 30, 2027", page)
+            columns = "Fri Sat Sun Mon Tue Wed Thu" if size == 7 else "Mon Tue Wed Thu Fri"
+            self.assertIn("<span>Week</span>" + "".join(f"<span>{d}</span>" for d in columns.split()), page)
             self.assertIn("data-today hidden", page)  # needs the script
+        index = (self.root / "bible-reading/index.html").read_text()
+        self.assertIn("Every day plans start Friday, January 1, 2027.", index)
+        self.assertIn("Monday to Friday plans start Monday, January 4, 2027.", index)
 
     def test_seven_day_plans_print_landscape(self):
         self.build([raw("2026-06-09")])
@@ -275,6 +281,9 @@ class HelperTest(unittest.TestCase):
                              ((2028, 1, 3), (2028, 1, 3)), ((2028, 12, 31), (2028, 1, 3)), ((2029, 1, 1), (2029, 1, 1)),
                              ((2029, 12, 31), (2030, 1, 7))]:
             self.assertEqual(b.plan_start(dt.date(*today)), dt.date(*start), today)
+        for today, year in [((2026, 12, 26), 2027), ((2027, 12, 30), 2027), ((2027, 12, 31), 2028),
+                            ((2028, 12, 29), 2028), ((2028, 12, 30), 2029)]:
+            self.assertEqual(b.plan_start(dt.date(*today), every_day=True), dt.date(year, 1, 1), today)
 
     def test_refs(self):
         self.assertEqual(b.clean_ref("\u202d\u202dPsalm\u202c \u202d8\u202c:\u202d1\u202c, \u202d9\u202c"), "Psalm 8:1, 9")
