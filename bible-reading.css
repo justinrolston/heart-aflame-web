@@ -1,0 +1,100 @@
+/* Bible Reading pages only. Mobile first; the print rules are at the end. */
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.print-only { display: none; }
+
+/* Choosing a plan */
+.plan-choices, .plan-after, .reading-plan { max-width: 800px; margin-left: auto; margin-right: auto; }
+.plan-choices { display: grid; gap: 28px; }
+.plan-choices h2 { font-size: 22px; margin-bottom: 12px; }
+.plan-choices ul { list-style: none; display: grid; gap: 12px; }
+.plan-choices a { display: flex; flex-direction: column; align-items: flex-start; height: 100%; padding: 18px 20px; background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 16px; color: var(--text-primary); text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.plan-choices a:hover { border-color: var(--accent-strong); background: var(--quote-bg); }
+.start-here { margin-bottom: 8px; padding: 2px 10px; border-radius: 999px; background: var(--accent-strong); color: white; font-size: 13px; font-weight: 700; }
+.choice-pace { font-size: 18px; font-weight: 700; color: var(--accent-strong); text-decoration: underline; text-underline-offset: 3px; }
+.choice-note { margin-top: 4px; font-size: 15px; color: var(--text-secondary); }
+.plan-after { margin-top: 32px; color: var(--text-secondary); }
+
+/* One plan */
+.plan-back { margin-bottom: 12px; }
+.plan-back a { display: inline-block; padding: 8px 0; }
+.reading-plan .page-head { margin-bottom: 20px; }
+.page-head .plan-pace { font-weight: 700; color: var(--accent-strong); }
+.page-head .plan-about, .page-head .plan-start { font-size: 16px; margin-top: 6px; }
+.plan-tools { margin-bottom: 24px; color: var(--text-secondary); font-size: 15px; }
+.plan-tools p { margin-bottom: 4px; }
+.text-button { min-height: 44px; padding: 0 2px; border: 0; background: none; color: var(--accent-strong); font: inherit; font-size: 17px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.week-jump { scroll-margin-top: 12px; }
+.week-jump summary { min-height: 44px; padding: 10px 0; font-weight: 600; color: var(--accent-strong); cursor: pointer; }
+.week-jump ol { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 6px; }
+.week-jump a { display: flex; flex-direction: column; line-height: 1.25; padding: 5px 0; align-items: center; justify-content: center; min-height: 44px; background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 8px; text-decoration: none; font-weight: 600; }
+.week-jump a span { font-size: 13px; font-weight: 400; color: var(--text-secondary); }
+.today-link { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 4px; padding: 8px 18px; border-radius: 8px; background: var(--accent-strong); color: white; font-size: 17px; font-weight: 600; text-decoration: none; }
+.today-link:hover { background: var(--text-primary); color: white; }
+
+.plan-cols, .day-paper, .week-paper { display: none; }
+.box { display: none; }
+.plan { display: grid; gap: 16px; align-items: start; }
+.plan-week { position: relative; padding: 14px 14px 4px; background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 16px; scroll-margin-top: 12px; }
+.plan-week:target { border-color: var(--accent-strong); box-shadow: 0 0 0 1px var(--accent-strong); }
+.plan-week h2 { font-size: 16px; padding-right: 84px; color: var(--accent-strong); margin-bottom: 8px; }
+.week-dates { font-weight: 600; white-space: nowrap; }
+.to-weeks { position: absolute; top: 4px; right: 8px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; font-size: 14px; color: var(--text-accent); text-decoration: none; }
+.plan-days { list-style: none; }
+.plan-days li { display: flex; align-items: flex-start; border-top: 1px solid var(--border-light); }
+.day-name { display: flex; flex: none; align-items: center; width: 98px; min-height: 48px; font-size: 15px; color: var(--text-accent); }
+.plan-days li { scroll-margin-top: 70px; }
+.plan-days [aria-current="date"] { margin: 0 -14px; padding: 0 14px 0 10px; border-left: 4px solid var(--accent-strong); background: var(--bg-primary); }
+[aria-current="date"] .day-name { font-weight: 700; color: var(--accent-strong); }
+.readings { display: flex; flex: 1; flex-wrap: wrap; column-gap: 18px; }
+.readings a { display: inline-flex; align-items: center; min-height: 48px; min-width: 44px; text-underline-offset: 3px; }
+
+@media (min-width: 760px) {
+    /* One column each, weekdays above every day. The rows line up across columns,
+       so a plan that is not offered simply leaves its place empty. */
+    .plan-choices { grid-template-columns: repeat(3, 1fr); gap: 12px 16px; }
+    .plan-choices section { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+    .plan-choices ul { grid-row: span 2; grid-template-rows: subgrid; }
+    .plan-choices h2 { margin-bottom: 0; }
+    .plan { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 769px) {
+    .plan-week, .week-jump { scroll-margin-top: 100px; } /* the header stays on screen */
+    .plan-days li { scroll-margin-top: 160px; }
+}
+
+/* Paper: US Letter, black on white, one row to a week, empty boxes to tick.
+   Seven-day plans are turned landscape by a line in their own page. */
+@media print {
+    @page { size: letter portrait; margin: 0.35in; }
+    .header, .footer, .skip-link, .app-cta, .plan-back, .plan-tools, .to-weeks, .vh, .day-name, .week-word, .week-dates, .joining { display: none !important; }
+    html, body { min-height: 0; background: white; color: black; line-height: 1.25; }
+    .main-content { padding: 0; }
+    .main-content > .container { max-width: none; padding: 0; }
+    .reading-plan { max-width: none; }
+    a { color: black; text-decoration: none; }
+
+    .print-only { display: inline; }
+    .print-only::before { content: " · "; }
+    .reading-plan .page-head { max-width: none; margin: 0 0 6pt; }
+    .page-head h1 { font-size: 17pt; line-height: 1.15; margin: 0; }
+    .page-head .plan-pace { display: inline; font-size: 10pt; color: black; }
+    .page-head .plan-about { display: inline; font-size: 8.5pt; margin-left: 6pt; color: black; }
+    .page-head .plan-start { font-size: 8.5pt; margin: 1pt 0 0; color: black; }
+
+    .plan { display: table; width: 100%; table-layout: fixed; border-collapse: collapse; line-height: 1.15; }
+    .plan-cols { display: table-header-group; break-inside: avoid; }
+    .plan-cols > div { display: table-row; }
+    .plan-cols span { display: table-cell; padding: 0 2pt 1pt 0; border-bottom: 0.75pt solid black; font-size: 7.5pt; font-weight: 700; }
+    .plan-cols span:first-child { width: 46pt; }
+    .plan-week, .plan-week:target { display: table-row; break-inside: avoid; border: 0; box-shadow: none; background: none; }
+    .plan-week h2, .plan-days li { display: table-cell; vertical-align: top; padding: 0.9pt 3pt 0.9pt 0; border: 0; border-bottom: 0.5pt solid #999; font-size: 8pt; }
+    .plan-week h2 { margin: 0; color: black; font-weight: 700; white-space: nowrap; }
+    .plan-days [aria-current="date"] { margin: 0; padding: 0.9pt 3pt 0.9pt 0; border-left: 0; background: none; }
+    .plan-days { display: contents; }
+    .day-paper { display: block; float: left; width: 10pt; margin-left: 3.5pt; color: #444; font-size: 7.5pt; }
+    .week-paper { display: inline-block; margin-left: 3pt; font-size: 7.5pt; font-weight: 400; }
+    .box { display: block; float: left; width: 7.5pt; height: 7.5pt; margin-top: 1pt; border: 0.75pt solid black; }
+    .readings { display: block; margin-left: 23pt; }
+    .readings a { display: inline; min-height: 0; min-width: 0; white-space: nowrap; }
+    .readings a:not(:last-child)::after { content: ","; }
+}

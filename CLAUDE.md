@@ -12,6 +12,7 @@ Heart Aflame is the public website for a free daily devotional app: a landing pa
 - `devotion/YYYY-MM-DD/` - one permanent page per devotional: in full for `FULL_DAYS` (7), then only its opening, so shared links keep working
 - `samples/` - the excerpts chosen in `scripts/samples.json`, plus this week in full
 - `resources/` - recommended books, from `scripts/resources.json`
+- `bible-reading/` - the Bible Reading landing page and one page per plan, from `scripts/reading-plans.json`
 - `sitemap.xml`, `feed.xml`, `llms.txt`
 - The parts of `index.html` between `<!-- build:... -->` comments
 
@@ -19,6 +20,8 @@ Heart Aflame is the public website for a free daily devotional app: a landing pa
 - `index.html`, `today.html`, `app/index.html`, `404.html`, `support.html`, `privacy/`
 - `devotion/index.html` - only forwards old `/devotion/?date=` links to the permanent page
 - `devotional-shared.css`, `devotional-shared.js` - shared by all pages
+- `bible-reading.css`, `bible-reading.js` - the Bible Reading pages, including the print layout. The script is optional; the pages work without it.
+- `scripts/reading-plans.json` - the reading plans (52 weeks of days of `{label, url}`). Pages, landing choices, `sitemap.xml` and `llms.txt` follow whatever plans it holds; a short description for each is in `PLAN_NOTES` in `build_site.py`. Dates are added by the build: all plans start on the first Monday of January (`plan_start`) and move to the next year on their own once 52 weeks have passed.
 - `scripts/samples.json` - which excerpts to show. Each is cut from the live devotional between `start` and `end`; `home: true` also puts it on the homepage. An excerpt whose words changed is left out with a warning.
 - `scripts/resources.json` - books on `/resources/`. Setting `affiliate_query` adds it to every book link and shows the disclosure. `cover` is a file in `resources/covers/` (edited by hand, 220px wide, WebP preferred). `free` links a free version or sample: official or public domain sources only, never with the affiliate query. `shop: false` marks an entry that is not on Westminster Bookstore, so its title link never gets the query.
 - The header, footer and app prompt are repeated in the hand-edited pages; if you change them in `build_site.py`, change them there too. The same goes for the giving line in `today.html`.
@@ -29,6 +32,7 @@ Heart Aflame is the public website for a free daily devotional app: a landing pa
 - Never show or publish writers' names on the site (page text, structured data, feed or commit messages). The app shows them.
 - Do not use "Reformed" or name the confessions in anything visitors see: page text, titles, descriptions, share previews or images. It may stay in structured data and `llms.txt`. Devotional text is left as written.
 - Do not advertise app features without checking they exist in `reformedmicrolearning`.
+- Bible Reading links out to ESV.org; no Bible text on the site. No checkboxes, saved progress or reminders on screen: boxes appear only in print. No psalms in the New Testament plans.
 - The app links to `/#download`, `/support.html` and `/privacy-policy.html`. Keep them working.
 - `/app/` sends phones to the right store. Use it in print, QR codes and bios.
 
@@ -71,5 +75,7 @@ All colors are defined as CSS custom properties in `:root`:
 - Hover effects and transitions for interactivity
 
 ## Deployment
+
+`_config.yml` keeps this file and `README.md` off the public website. No page may mention Claude, and commit messages leave out the Claude attribution line.
 
 GitHub Pages deploys the `main` branch. `.github/workflows/build-site.yml` rebuilds the generated pages every night, commits them to `main` and requests a Pages build. Pull before starting work.

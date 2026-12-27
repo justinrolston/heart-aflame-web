@@ -317,8 +317,26 @@
                 font-size: 18px;
             }
 
+            .header {
+                position: static;
+                padding: 14px 0;
+            }
+
+            .nav {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
             .nav-links {
-                display: none;
+                width: 100%;
+                justify-content: space-between;
+                gap: 8px;
+                font-size: 15px;
+            }
+
+            .nav-links a {
+                display: inline-block;
+                padding: 10px 0;
             }
 
             .section-header h2,
@@ -341,6 +359,7 @@
                 <ul class="nav-links">
                     <li><a href="/">Home</a></li>
                     <li><a href="/#download">Download</a></li>
+                    <li><a href="/bible-reading/">Bible Reading</a></li>
                     <li><a href="#give">Support Us</a></li>
                 </ul>
             </nav>

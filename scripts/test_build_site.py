@@ -3,6 +3,7 @@ import json
 import tempfile
 import unittest
 import xml.dom.minidom
+from html.parser import HTMLParser
 from pathlib import Path
 
 import build_site as b
@@ -11,6 +12,48 @@ TODAY = dt.date(2026, 6, 10)
 
 RES = dict(affiliate_query="", reader_code="", groups=[dict(heading="Daily", books=[
     dict(title="A Book", author="An Author", note="Good.", url="https://shop.test/a")])])
+
+
+PLANS = json.loads((Path(__file__).parent / "reading-plans.json").read_text())
+
+
+class PlanParser(HTMLParser):
+    """Collects what a plan page shows: its weeks, days, print boxes and reading links."""
+
+    def __init__(self):
+        super().__init__()
+        self.weeks, self.links, self.ids = [], [], set()
+        self.boxes = self.inputs = 0
+        self.in_readings = False
+        self.link = None
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if "id" in a:
+            self.ids.add(a["id"])
+        if a.get("class") == "plan-week":
+            self.weeks.append([])
+        elif a.get("class") == "box":
+            self.boxes += 1
+        elif tag == "input":
+            self.inputs += 1
+        elif a.get("class") == "readings":
+            self.in_readings = True
+            self.weeks[-1].append([])
+        elif tag == "a" and self.in_readings:
+            self.link = dict(label="", url=a["href"])
+            self.links.append(a)
+
+    def handle_endtag(self, tag):
+        if tag == "span" and self.in_readings and self.link is None:
+            self.in_readings = False
+        elif tag == "a" and self.link:
+            self.weeks[-1][-1].append(self.link)
+            self.link = None
+
+    def handle_data(self, data):
+        if self.link:
+            self.link["label"] += data
 
 
 def raw(date, **kw):
@@ -33,8 +76,8 @@ class BuildTest(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def build(self, raws, samples=()):
-        return b.build(raws, TODAY, self.root, samples, RES)
+    def build(self, raws, samples=(), plans=PLANS):
+        return b.build(raws, TODAY, self.root, samples, RES, plans)
 
     def test_writers_names_never_published(self):
         self.build([raw("2026-06-01", author="Some Writer"), raw("2026-06-09", author="Some Writer")],
@@ -122,8 +165,117 @@ class BuildTest(unittest.TestCase):
                       (self.root / "devotion/2026-06-01/index.html").read_text())
         self.assertNotIn("2026-06-01", (self.root / "sitemap.xml").read_text())
 
+    def plan_page(self, key):
+        parsed = PlanParser()
+        parsed.feed((self.root / f"bible-reading/{key}/index.html").read_text())
+        return parsed
+
+    def test_every_reading_once_in_order_with_its_link(self):
+        self.build([raw("2026-06-09")])
+        for key, plan in PLANS.items():
+            page = self.plan_page(key)
+            # Same weeks, days, order, labels and urls as the data, and nothing extra.
+            self.assertEqual(page.weeks, plan["weeks"], key)
+            readings = [r for week in plan["weeks"] for day in week for r in day]
+            self.assertEqual(len(page.links), len(readings), key)
+            html = (self.root / f"bible-reading/{key}/index.html").read_text()
+            self.assertEqual(html.count('href="https://www.esv.org/'), len(readings), key)
+            for link in page.links:
+                self.assertEqual((link["target"], link["rel"]), ("_blank", "noopener"))
+
+    def test_checkboxes_are_for_paper_only(self):
+        self.build([raw("2026-06-09")])
+        for key, plan in PLANS.items():
+            page = self.plan_page(key)
+            self.assertEqual(page.boxes, sum(len(week) for week in plan["weeks"]), key)
+            self.assertEqual(page.inputs, 0, key)
+            for week in range(1, 53):
+                self.assertIn(f"week-{week}", page.ids)
+        root = Path(__file__).parent.parent
+        screen, paper = (root / "bible-reading.css").read_text().split("@media print")
+        self.assertIn(".box { display: none; }", screen)
+        self.assertIn(".box { display: block;", paper)
+        self.assertNotIn("Storage", (root / "bible-reading.js").read_text())
+
+    def test_every_reading_has_its_date(self):
+        self.build([raw("2026-06-09")])
+        for key, plan in PLANS.items():
+            page = (self.root / f"bible-reading/{key}/index.html").read_text()
+            size = len(plan["weeks"][0])
+            for n in range(52 * 7):
+                day = dt.date(2027, 1, 4) + dt.timedelta(n)
+                spoken = f'<span class="vh">{day:%A}, {day:%B} {day.day}:</span>'
+                self.assertEqual(page.count(f'<li id="{day}">'), int(day.weekday() < size), (key, day))
+                self.assertEqual(page.count(spoken), int(day.weekday() < size), (key, day))
+            self.assertIn("January 4 to December 31, 2027" if size == 5 else "January 4, 2027 to January 2, 2028", page)
+            self.assertIn("data-today hidden", page)  # needs the script
+
+    def test_seven_day_plans_print_landscape(self):
+        self.build([raw("2026-06-09")])
+        for key, plan in PLANS.items():
+            html = (self.root / f"bible-reading/{key}/index.html").read_text()
+            self.assertEqual("letter landscape" in html, len(plan["weeks"][0]) == 7, key)
+
+    def test_nothing_visitors_see_names_the_tradition(self):
+        self.build([raw("2026-06-09")])
+        for page in (self.root / "bible-reading").rglob("index.html"):
+            text = page.read_text().lower()
+            for word in ("reformed", "confession", "westminster"):
+                self.assertNotIn(word, text, page)
+
+    def test_plan_pages_work_without_javascript(self):
+        self.build([raw("2026-06-09")])
+        for key in PLANS:
+            html = (self.root / f"bible-reading/{key}/index.html").read_text()
+            self.assertIn('<details class="week-jump" id="weeks">', html)
+            self.assertIn('<a href="#week-52"', html)
+            self.assertIn("use your browser's Print command", html)
+            # The print button needs the script, so it is hidden until the script shows it.
+            self.assertIn("data-print hidden", html)
+
+    def test_bible_reading_index(self):
+        self.build([raw("2026-06-09")])
+        html = (self.root / "bible-reading/index.html").read_text()
+        for key in PLANS:
+            self.assertEqual(html.count(f'href="/bible-reading/{key}/"'), 1, key)
+        self.assertEqual(html.count("Start here"), 1)
+        self.assertLess(html.index('href="/bible-reading/nt-weekdays/"'), html.index("Start here"))
+        self.assertLess(html.index("Start here"), html.index('href="/bible-reading/ot-weekdays/"'))
+        self.assertIn('href="/resources/"', html)
+        self.assertIn("not the only way", html)
+        self.assertNotIn("coming soon", html.lower())
+
+    def test_a_plan_added_to_the_data_appears_everywhere(self):
+        week = [[dict(label=f"Test {n}", url=f"https://www.esv.org/Test+{n}/")] for n in range(1, 8)]
+        without = {k: v for k, v in PLANS.items() if k != "nt-daily"}
+        added = dict(title="New Testament", pace="Every day", weeks=[week] * 52)
+        self.build([raw("2026-06-09")], plans=without)
+        self.assertNotIn("nt-daily", (self.root / "bible-reading/index.html").read_text())
+        self.build([raw("2026-06-09")], plans={**without, "nt-daily": added})  # added last
+        html = (self.root / "bible-reading/index.html").read_text()
+        self.assertEqual(html.count("<h2>New Testament</h2>"), 1)
+        self.assertLess(html.index('href="/bible-reading/nt-daily/"'), html.index("<h2>Old Testament</h2>"))
+        self.assertEqual(self.plan_page("nt-daily").weeks, added["weeks"])
+        for f in ("sitemap.xml", "llms.txt"):
+            self.assertIn("/bible-reading/nt-daily/", (self.root / f).read_text())
+
+    def test_bible_reading_is_listed_and_linked(self):
+        self.build([raw("2026-06-09")])
+        sitemap, llms = ((self.root / f).read_text() for f in ("sitemap.xml", "llms.txt"))
+        for path in ["/bible-reading/"] + [f"/bible-reading/{key}/" for key in PLANS]:
+            self.assertIn(f"<loc>https://heartafla.me{path}</loc>", sitemap)
+            self.assertIn(f"(https://heartafla.me{path})", llms)
+        for f in ("devotion/2026-06-09/index.html", "samples/index.html", "resources/index.html"):
+            self.assertIn('<li><a href="/bible-reading/">Bible Reading</a></li>', (self.root / f).read_text(), f)
+
 
 class HelperTest(unittest.TestCase):
+    def test_plans_move_to_the_next_year_when_they_end(self):
+        for today, start in [((2026, 12, 26), (2027, 1, 4)), ((2027, 7, 1), (2027, 1, 4)), ((2028, 1, 2), (2027, 1, 4)),
+                             ((2028, 1, 3), (2028, 1, 3)), ((2028, 12, 31), (2028, 1, 3)), ((2029, 1, 1), (2029, 1, 1)),
+                             ((2029, 12, 31), (2030, 1, 7))]:
+            self.assertEqual(b.plan_start(dt.date(*today)), dt.date(*start), today)
+
     def test_refs(self):
         self.assertEqual(b.clean_ref("\u202d\u202dPsalm\u202c \u202d8\u202c:\u202d1\u202c, \u202d9\u202c"), "Psalm 8:1, 9")
         self.assertEqual(b.clean_ref("John 8:12 ESV"), "John 8:12")
@@ -136,6 +288,22 @@ class HelperTest(unittest.TestCase):
     def test_opening_ends_on_a_sentence(self):
         self.assertEqual(b.opening("One two three. Four five six seven.", 5), "One two three.")
         self.assertEqual(b.opening("one two three four five six", 3), "one two three…")
+
+    def test_hand_edited_pages_link_to_bible_reading(self):
+        root = Path(__file__).parent.parent
+        for name in ("index.html", "today.html", "app/index.html", "404.html", "support.html"):
+            self.assertIn('<li><a href="/bible-reading/">Bible Reading</a></li>', (root / name).read_text(), name)
+
+    def test_reading_plans_shape(self):
+        self.assertLessEqual(set(PLANS), set(b.PLAN_NOTES))
+        self.assertIn(b.START_HERE, PLANS)
+        for key, plan in PLANS.items():
+            days = 5 if key.endswith("weekdays") else 7
+            self.assertEqual([len(w) for w in plan["weeks"]], [days] * 52, key)
+            for reading in (r for week in plan["weeks"] for day in week for r in day):
+                self.assertTrue(reading["url"].startswith("https://www.esv.org/"), reading)
+                if key.startswith("nt-"):
+                    self.assertNotIn("Psalm", reading["label"], key)
 
     def test_samples_config(self):
         s = json.loads((Path(__file__).parent / "samples.json").read_text())

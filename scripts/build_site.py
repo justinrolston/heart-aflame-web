@@ -194,6 +194,7 @@ HEADER = """<a class="skip-link" href="#main">Skip to content</a>
 <li><a href="/today">Today</a></li>
 <li><a href="/samples/">Samples</a></li>
 <li><a href="/resources/">Resources</a></li>
+<li><a href="/bible-reading/">Bible Reading</a></li>
 <li class="nav-give-item"><a href="https://ko-fi.com/heartaflame" rel="noopener" class="nav-give">Support us</a></li>
 <li class="nav-cta-item"><a href="/app/" class="nav-cta">Get the app</a></li>
 </ul></nav></div></header>"""
@@ -212,7 +213,7 @@ APP_CTA = f"""<aside class="app-cta">
 
 def footer():
     return f"""<footer class="footer"><div class="container">
-<p class="footer-links"><a href="/today">Today</a> <a href="/samples/">Samples</a> <a href="/resources/">Resources</a> <a href="/app/">Get the app</a></p>
+<p class="footer-links"><a href="/today">Today</a> <a href="/samples/">Samples</a> <a href="/resources/">Resources</a> <a href="/bible-reading/">Bible Reading</a> <a href="/app/">Get the app</a></p>
 <p class="footer-links"><a href="https://ko-fi.com/heartaflame" rel="noopener">Support us on Ko-fi</a> <a href="/support.html">Help</a> <a href="/privacy/">Privacy</a> <a href="/feed.xml">RSS</a></p>
 <p>&copy; {dt.date.today().year} Heart Aflame</p>
 </div></footer>"""
@@ -390,10 +391,128 @@ def resources_page(res):
         note += f" Use code {res['reader_code']} at checkout for a discount."
     body = "\n".join([
         heading("Books for your time with God", "Heart Aflame is a three-minute start. When you want to linger, these are longer devotionals we think are worth your time."),
-        f'<p class="book-note">{esc(note)}</p>', groups, APP_CTA])
+        f'<p class="book-note">{esc(note)}</p>',
+        '<p class="book-note plan-pointer">Want a plan for reading the Bible itself? See <a href="/bible-reading/">Bible Reading</a>.</p>',
+        groups, APP_CTA])
     return page("/resources/", "Recommended Devotional Books | Heart Aflame",
                 "Longer daily devotionals worth your time, from Paul David Tripp, Alistair Begg, R. C. Sproul, John Piper, Charles Spurgeon and others.",
                 body, [breadcrumbs([("Home", "/"), ("Resources", "/resources/")])])
+
+
+# ---------- bible reading ----------
+
+# The plans themselves are in scripts/reading-plans.json: pages, landing choices,
+# sitemap and llms.txt all follow whatever it holds. We link to ESV.org and never
+# put the Bible text on this site.
+PLAN_NOTES = {
+    "nt-weekdays": "One chapter a day. Weekends to catch up or rest.",
+    "nt-daily": "A chapter a day, with the longer ones split over two days.",
+    "ot-weekdays": "About three or four chapters a day. Weekends to catch up or rest.",
+    "ot-daily": "About two or three chapters a day.",
+    "bible-weekdays": "About four or five chapters a day, one of them from the New Testament. Weekends to catch up or rest.",
+    "bible-daily": "About two or three Old Testament chapters every day, plus a New Testament chapter on weekdays.",
+}
+START_HERE = "nt-weekdays"
+DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+PLAN_CSS = '<link rel="stylesheet" href="/bible-reading.css">\n'
+LANDSCAPE = "<style>@page { size: letter landscape; } @media print { .plan .readings { font-size: 7.5pt; line-height: 1.08; } .plan .plan-days li { padding-top: 0.5pt; padding-bottom: 0.5pt; } }</style>\n"  # seven columns need the width
+
+
+def plan_start(today):
+    """The plans start together on the first Monday of the year. Once 52 weeks have
+    passed, the nightly build moves every date on to the next year by itself."""
+    year = 2027
+    while True:
+        start = dt.date(year, 1, 1)
+        start += dt.timedelta(-start.weekday() % 7)
+        if today < start + dt.timedelta(weeks=52):
+            return start
+        year += 1
+
+
+def month_day(day, month="%B"):
+    return f"{day:{month}} {day.day}"
+
+
+def month_day_year(day):
+    return f"{month_day(day)}, {day.year}"
+
+
+def reading_index(plans, start):
+    """One column for each of New Testament, Old Testament and Whole Bible."""
+    groups = {}
+    for key, plan in plans.items():
+        badge = '<span class="start-here">Start here</span>' if key == START_HERE else ""
+        note = f'<span class="choice-note">{esc(PLAN_NOTES[key])}</span>' if key in PLAN_NOTES else ""
+        groups.setdefault(plan["title"], []).append(
+            f'<li><a href="/bible-reading/{key}/">{badge}<span class="choice-pace">{esc(plan["pace"])}</span>{note}</a></li>\n')
+    choices = "".join(f'<section><h2>{esc(title)}</h2><ul>\n{"".join(items)}</ul></section>\n'
+                      for title, items in groups.items())
+    body = "\n".join([
+        heading("Bible Reading", "Read through the Bible. One good way to spend time in God's Word this year. "
+                "Choose what to read and how often."),
+        f'<div class="plan-choices">\n{choices}</div>',
+        f'<p class="plan-after">Each plan is 52 weeks, with a date for every reading, starting Monday, {month_day_year(start)}. '
+        'Joining later? Start with today\'s reading, or begin at Week 1 and ignore the dates. Read from your phone, or print '
+        'a plan and tick off the days. This is one way to read, not the only way. You will find other plans and books on the '
+        '<a href="/resources/">Resources</a> page.</p>',
+        APP_CTA])
+    return page("/bible-reading/", "Bible Reading Plans | Heart Aflame",
+                "Free 52-week dated plans for reading the New Testament, Old Testament or whole Bible, "
+                "with links to each passage and a printable version.",
+                body, [breadcrumbs([("Home", "/"), ("Bible Reading", "/bible-reading/")])], extra_head=PLAN_CSS)
+
+
+def plan_week(number, days, monday):
+    items = []
+    for i, (name, readings) in enumerate(zip(DAYS, days)):
+        day = monday + dt.timedelta(i)
+        links = " ".join(f'<a href="{esc(r["url"])}" target="_blank" rel="noopener">{esc(r["label"])}</a>'
+                         for r in readings)
+        # The box is for ticking off on paper; the stylesheet only shows it in print.
+        items.append(f'<li id="{day}"><span class="box" aria-hidden="true"></span>'
+                     f'<span class="day-name" aria-hidden="true">{name[:3]}, {month_day(day, "%b")}</span>'
+                     f'<span class="day-paper" aria-hidden="true">{day.day}</span>'
+                     f'<span class="vh">{name}, {month_day(day)}:</span><span class="readings">{links}</span></li>\n')
+    last = monday + dt.timedelta(len(days) - 1)
+    dates = f"{month_day(monday)}–{last.day}" if last.month == monday.month else f"{month_day(monday, '%b')} – {month_day(last, '%b')}"
+    return (f'<section class="plan-week" id="week-{number}"><h2><span class="week-word">Week </span>{number}'
+            f'<span class="week-dates"> · {dates}</span>'
+            f'<span class="week-paper" aria-hidden="true">{month_day(monday, "%b")}</span></h2>'
+            f'<a class="to-weeks" href="#weeks" aria-label="All weeks, from week {number}">All weeks ↑</a>\n'
+            f'<ol class="plan-days">\n{"".join(items)}</ol></section>\n')
+
+
+def plan_page(key, plan, start):
+    path, title, pace, weeks = f"/bible-reading/{key}/", plan["title"], plan["pace"], plan["weeks"]
+    note = f'<p class="plan-about">{esc(PLAN_NOTES[key])}</p>\n' if key in PLAN_NOTES else ""
+    columns = "".join(f"<span>{d[:3]}</span>" for d in DAYS[:len(weeks[0])])
+    mondays = [start + dt.timedelta(weeks=n) for n in range(len(weeks))]
+    end = mondays[-1] + dt.timedelta(len(weeks[-1]) - 1)
+    span = f"{month_day(start) if start.year == end.year else month_day_year(start)} to {month_day_year(end)}"
+    jumps = "".join(f'<li><a href="#week-{n}" aria-label="Week {n}, {month_day(m)}">{n}<span>{month_day(m, "%b")}</span></a></li>'
+                    for n, m in enumerate(mondays, 1))
+    body = f"""<div class="reading-plan">
+<p class="plan-back"><a href="/bible-reading/">← All reading plans</a></p>
+<div class="page-head"><h1>{esc(title)}</h1>
+<p class="plan-pace">{esc(pace)}</p>
+{note}<p class="plan-start">{span}. <span class="joining">Joining later? Start with today's reading, or begin at Week 1 and ignore the dates.</span> If you miss a day, pick up where you left off.<span class="print-only"> heartafla.me/bible-reading</span></p></div>
+<div class="plan-tools">
+<p data-today hidden><a class="today-link" href="#week-1">Go to today's reading</a></p>
+<p><button type="button" class="text-button" data-print hidden>Print this plan</button><noscript>To print this plan, use your browser's Print command.</noscript></p>
+<p>Each reading opens on ESV.org in a new tab. For more than one chapter, keep scrolling.</p>
+<details class="week-jump" id="weeks"><summary>Jump to a week</summary><ol>{jumps}</ol></details>
+</div>
+<div class="plan">
+<div class="plan-cols" aria-hidden="true"><div><span>Week</span>{columns}</div></div>
+{"".join(plan_week(n, days, m) for n, (days, m) in enumerate(zip(weeks, mondays), 1))}</div>
+</div>
+{APP_CTA}"""
+    return page(path, f"{title} Reading Plan, {pace} | Heart Aflame",
+                f"A 52-week {title} reading plan, {pace}, {span}, with a link to each passage and a printable version.",
+                body, [breadcrumbs([("Home", "/"), ("Bible Reading", "/bible-reading/"), (f"{title}, {pace}", path)])],
+                extra_head=PLAN_CSS + (LANDSCAPE if len(weeks[0]) == 7 else "")
+                + '<script src="/bible-reading.js" defer></script>\n')
 
 
 # ---------- feeds and lists ----------
@@ -420,7 +539,9 @@ def sitemap(entries):
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n'
 
 
-def llms(count):
+def llms(count, plans):
+    reading = "".join(f"- [{p['title']} reading plan, {p['pace']}]({SITE}/bible-reading/{k}/)\n"
+                      for k, p in plans.items())
     return f"""# Heart Aflame
 
 > A free daily devotional app for iPhone and Android. Each devotional takes about three minutes and has Scripture (ESV), a reflection and a prayer, in text and audio, written from a Reformed, confessional perspective. The app holds more than {count // 50 * 50} devotionals; the website has the last {FULL_DAYS} days in full, plus excerpts.
@@ -429,7 +550,8 @@ def llms(count):
 - [Today's devotional]({SITE}/today)
 - [Sample devotionals]({SITE}/samples/)
 - [Recommended devotional books]({SITE}/resources/)
-- [RSS feed]({SITE}/feed.xml)
+- [Bible reading plans]({SITE}/bible-reading/)
+{reading}- [RSS feed]({SITE}/feed.xml)
 """
 
 
@@ -453,7 +575,7 @@ def latest_card(d):
 
 # ---------- build ----------
 
-def build(raws, today, root, curated, resources):
+def build(raws, today, root, curated, resources, plans):
     devos = select(raws, today)
     if not devos:
         raise RuntimeError("no published devotionals; refusing to build")
@@ -469,12 +591,17 @@ def build(raws, today, root, curated, resources):
              for i, d in enumerate(devos)}
     files["samples/index.html"] = samples_page(samples, week)
     files["resources/index.html"] = resources_page(resources)
+    files["bible-reading/index.html"] = reading_index(plans, plan_start(today))
+    for key, plan in plans.items():
+        files[f"bible-reading/{key}/index.html"] = plan_page(key, plan, plan_start(today))
     files["feed.xml"] = rss(devos)
-    files["llms.txt"] = llms(len(devos))
+    files["llms.txt"] = llms(len(devos), plans)
     files["sitemap.xml"] = sitemap(
         [("/", devos[-1]["date"]), ("/today", devos[-1]["date"]), ("/samples/", devos[-1]["date"]), ("/app/", None)]
         + [(d["path"], d["modified"]) for d in reversed(devos) if d["canonical"] == d["path"]]
-        + [("/resources/", None), ("/support.html", None), ("/privacy/", None)])
+        + [("/resources/", None), ("/bible-reading/", None)]
+        + [(f"/bible-reading/{key}/", None) for key in plans]
+        + [("/support.html", None), ("/privacy/", None)])
     home = replace_block((root / "index.html").read_text(), "latest", latest_card(devos[-1]))
     files["index.html"] = replace_block(home, "samples", sample_cards([x for x in samples if x["home"]]))
 
@@ -496,7 +623,8 @@ def main():
     raws = json.loads(Path(a.data).read_text()) if a.data else fetch_all(today)
     curated = json.loads((ROOT / "scripts/samples.json").read_text())
     resources = json.loads((ROOT / "scripts/resources.json").read_text())
-    print(json.dumps(build(raws, today, ROOT, curated, resources)))
+    plans = json.loads((ROOT / "scripts/reading-plans.json").read_text())
+    print(json.dumps(build(raws, today, ROOT, curated, resources, plans)))
 
 
 if __name__ == "__main__":

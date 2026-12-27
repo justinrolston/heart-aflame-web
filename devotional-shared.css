@@ -496,6 +496,7 @@ a { color: var(--accent-strong); }
 .book-free { margin-top: 10px; font-size: 15px; }
 .book-free a { color: var(--text-accent); }
 .book-note { max-width: 800px; margin: -16px auto 0; font-size: 15px; color: var(--text-accent); }
+.book-note.plan-pointer { margin-top: 10px; }
 .give-line { text-align: center; margin-top: 28px; color: var(--text-secondary); }
 .preview-note { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border-light); color: var(--text-secondary); }
 
@@ -517,6 +518,16 @@ a { color: var(--accent-strong); }
     .book-list { grid-template-columns: 1fr; }
     .devo-list a { flex-direction: column; gap: 2px; }
 }
+/* Small tablets and narrow windows: tighten the menu so it stays on one line. */
+@media (min-width: 769px) and (max-width: 980px) {
+    .nav-links { gap: 12px; font-size: 15px; }
+    .nav-links li { white-space: nowrap; }
+    .nav-links a.nav-give { padding: 7px 10px; }
+    .nav-links a.nav-cta { padding: 8px 11px; }
+    .nav-give-item + .nav-cta-item { margin-left: -4px; }
+    .logo { gap: 9px; }
+    .logo-text { font-size: 20px; }
+}
 @media (max-width: 400px) {
     .nav-links { gap: 8px; }
     .nav-links a { font-size: 14px; }
@@ -524,5 +535,13 @@ a { color: var(--accent-strong); }
     .logo { gap: 9px; }
     .logo-text { font-size: 20px; }
     .nav-links a.nav-cta { padding: 8px 11px; }
+}
+/* Phones: the four page links get a row to themselves, the two buttons share the next. */
+@media (max-width: 520px) {
+    .nav-links { display: grid; grid-template-columns: repeat(4, auto); row-gap: 8px; }
+    .nav-links li { white-space: nowrap; }
+    .nav-give-item { position: static; grid-column: 1 / span 2; }
+    .nav-cta-item { grid-column: 3 / span 2; }
+    .nav-links a.nav-give, .nav-links a.nav-cta { display: block; text-align: center; padding: 8px 11px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
