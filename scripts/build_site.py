@@ -457,7 +457,8 @@ def reading_index(plans, today):
         f'<p class="plan-after">Each plan is 52 weeks, with a date for every reading. Every day plans start {daily:%A}, {month_day_year(daily)}. '
         f'Monday to Friday plans start {weekdays:%A}, {month_day_year(weekdays)}. '
         'Joining later? Start with today\'s reading, or begin at Week 1 and ignore the dates. Read from your phone, or print '
-        'a plan and tick off the days. This is one way to read, not the only way. You will find other plans and books on the '
+        'a plan and tick off the days. This is one way to read, not the only way. Need a different pace? Ligonier has a '
+        '<a href="https://www.ligonier.org/posts/bible-reading-plans">free list of other plans</a>. You will find devotional books on the '
         '<a href="/resources/">Resources</a> page.</p>',
         APP_CTA])
     return page("/bible-reading/", "Bible Reading Plans | Heart Aflame",
